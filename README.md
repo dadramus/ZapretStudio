@@ -92,7 +92,7 @@
   <img src="docs/install.svg" alt="Установка в три шага: скачать архив, распаковать в C:\Zapret, запустить ZapretStudio.bat" width="100%">
 </p>
 
-| | |
+| Шаг | Что сделать |
 |:--:|:--|
 | **1** | **Скачайте архив** со страницы [Releases](../../releases/latest). `ZapretStudio-vX.Y-full.zip` — с движком zapret, ничего докачивать не надо. `ZapretStudio-vX.Y.zip` — только оболочка, если движок уже есть |
 | **2** | **Распакуйте в папку без русских букв** в пути, например `C:\Zapret` — внутри окажутся `ZapretStudio.bat` и папка `core\` |
