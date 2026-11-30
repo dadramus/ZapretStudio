@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Установка и частые вопросы
+    url: https://zapret-studio.web.app/#faq
+    about: Как распаковать, что делать с антивирусом, почему просит администратора
+  - name: 🛡️ WARP не подключается
+    url: https://zapret-studio.web.app/#warp
+    about: Разбор самых частых причин — чаще всего антивирус или права администратора
+  - name: 💬 Написать автору в Discord
+    url: https://discord.com/users/510426844236087306
+    about: Если проблема не про ошибку в программе, а про настройку

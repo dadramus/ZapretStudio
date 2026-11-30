@@ -1,0 +1,87 @@
+name: 🐛 Что-то не работает
+description: Обход не запускается, стратегия не держит, WARP не подключается
+title: "[Ошибка]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что нашли время описать проблему. Чем точнее детали — тем быстрее найдётся причина.
+
+        **Не прикладывайте личные данные:** IP-адреса, свои домены, скриншоты переписок.
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия Zapret Studio
+      description: Видно в окне программы (внизу) или в имени скачанного архива
+      placeholder: "2.6"
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+      description: Win+R → `winver`
+      placeholder: "Windows 11 23H2, сборка 22631"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Что именно сломалось
+      options:
+        - Обход не запускается / winws не стартует
+        - Стратегия запустилась, но сервис не открывается
+        - WARP не подключается или не пропускает трафик
+        - Слежение за связью / автовосстановление
+        - Подбор стратегий
+        - Интерфейс, темы, шрифты, трей
+        - Установка, обновление, антивирус
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить
+      description: По шагам — так, чтобы повторил другой человек
+      placeholder: |
+        1. Распаковал в C:\Zapret
+        2. Запустил ZapretStudio.bat от администратора
+        3. Нажал «Подбор», выбрал «только нужная»
+        4. Через минуту YouTube перестал открываться
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что ожидали и что получилось
+      placeholder: |
+        Ожидал: стратегия держится, YouTube открывается.
+        Получил: через минуту страница не грузится, в трее красный значок.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Журнал из окна программы
+      description: Скопируйте строки из журнала — без них причину чаще всего не видно
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Что уже проверено
+      options:
+        - label: Запускал от имени администратора
+        - label: Другой VPN или обход выключен
+        - label: Антивирус не блокирует папку core
+        - label: Папка программы лежит в пути без русских букв

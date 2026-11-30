@@ -1,0 +1,38 @@
+name: 💡 Идея
+description: Чего не хватает или что можно сделать удобнее
+title: "[Идея]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Идеи приветствуются. Одно уточнение: у проекта один автор, поэтому берусь
+        за то, что помогает большинству, а не за всё сразу. Если идея не подошла —
+        это не значит, что она плохая.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает
+      description: Начните с проблемы, а не с решения — так видно, что действительно болит
+      placeholder: |
+        Каждый раз после смены сети приходится заново нажимать «Запустить».
+        Хотелось бы, чтобы программа сама замечала смену Wi-Fi.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Как это могло бы выглядеть
+      placeholder: "Галочка «перезапускать обход при смене сети» в настройках"
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Чем пользуетесь сейчас
+      description: Другая программа, ручные действия, костыль — тоже вариант
+    validations:
+      required: false
