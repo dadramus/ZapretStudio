@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-label="Схема папки программы: в корне ZapretStudio.bat и папка core, внутри core — движок, списки, стратегии и туннель">
 <defs>
-  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#17171F"/><stop offset="1" stop-color="#121218"/>
-  </linearGradient>
   <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity="0.10"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
   <style>
     .t{font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif}
@@ -29,67 +26,67 @@
   <path d="M0 4a4 4 0 0 1 4-4h8l8 8v14a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#3FE0A0" fill-opacity="0.16" stroke="#3FE0A0" stroke-opacity="0.7"/>
   <path d="M6 8l7 4.5-7 4.5z" fill="#3FE0A0"/>
 </g>
-<text class="m" x="66" y="106" font-size="12.5" font-weight="600" fill="#F2F4FA">ZapretStudio.bat</text>
-<rect x="188" y="94" width="82" height="17" rx="8.5" fill="#3FE0A0" fill-opacity="0.12" stroke="#3FE0A0" stroke-opacity="0.4"/>
-<text class="t" x="229" y="106" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5FE8B4">запускать</text>
-<text class="t" x="290" y="106" font-size="11.5" fill="#8C94A8">открывает программу — с него всё начинается</text>
+<text class="m" x="68" y="106" font-size="12.5" font-weight="600" fill="#F2F4FA">ZapretStudio.bat</text>
+<rect x="196" y="94" width="82" height="17" rx="8.5" fill="#3FE0A0" fill-opacity="0.12" stroke="#3FE0A0" stroke-opacity="0.4"/>
+<text class="t" x="237" y="106" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5FE8B4">запускать</text>
+<text class="t" x="310" y="106" font-size="11.5" fill="#8C94A8">открывает программу — с него всё начинается</text>
 
 <g transform="translate(32,118)">
   <path d="M0 4a4 4 0 0 1 4-4h7l4 5h9a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#7C5CFF" fill-opacity="0.18" stroke="#7C5CFF" stroke-opacity="0.55"/>
 </g>
-<text class="m" x="66" y="132" font-size="12.5" fill="#D6DBE6">core\</text>
-<text class="t" x="290" y="132" font-size="11.5" fill="#8C94A8">папка со всем остальным — её содержимое ниже</text>
+<text class="m" x="68" y="132" font-size="12.5" fill="#D6DBE6">core\</text>
+<text class="t" x="310" y="132" font-size="11.5" fill="#8C94A8">папка со всем остальным — её содержимое ниже</text>
 
-<rect x="26" y="154" width="848" height="236" rx="12" fill="#FFFFFF" fill-opacity="0.022" stroke="#FFFFFF" stroke-opacity="0.06"/>
-<text class="cap" x="44" y="176">ВНУТРИ CORE</text>
+<rect x="72" y="152" width="802" height="236" rx="12" fill="#FFFFFF" fill-opacity="0.022" stroke="#FFFFFF" stroke-opacity="0.06"/>
+<text class="cap" x="92" y="174">ВНУТРИ CORE</text>
 
 <g class="m" font-size="12">
-  <g transform="translate(52,182)">
+  <g transform="translate(92,186)">
     <path d="M0 4a4 4 0 0 1 4-4h8l8 8v14a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#4A5265" fill-opacity="0.25" stroke="#5E6478" stroke-opacity="0.7"/>
   </g>
-  <text x="86" y="196" fill="#B9BFCE">ZapretStudio.ps1</text>
-  <text class="t" x="290" y="196" font-size="11.5" fill="#8C94A8">код программы. Обычный текст — открывается Блокнотом</text>
+  <text x="128" y="200" fill="#B9BFCE">ZapretStudio.ps1</text>
+  <text class="t" x="310" y="200" font-size="11.5" fill="#8C94A8">код программы. Обычный текст — открывается Блокнотом</text>
 
-  <g transform="translate(52,208)">
+  <g transform="translate(92,212)">
     <path d="M0 4a4 4 0 0 1 4-4h8l8 8v14a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#4A5265" fill-opacity="0.25" stroke="#5E6478" stroke-opacity="0.7"/>
   </g>
-  <text x="86" y="222" fill="#B9BFCE">ZapretStudio.vbs</text>
-  <text class="t" x="290" y="222" font-size="11.5" fill="#8C94A8">тихий запуск, чтобы не мигало окно консоли</text>
+  <text x="128" y="226" fill="#B9BFCE">ZapretStudio.vbs</text>
+  <text class="t" x="310" y="226" font-size="11.5" fill="#8C94A8">тихий запуск, чтобы не мигало окно консоли</text>
 
-  <g transform="translate(52,234)">
+  <g transform="translate(92,238)">
     <path d="M0 4a4 4 0 0 1 4-4h7l4 5h9a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.45"/>
   </g>
-  <text x="86" y="248" fill="#B9BFCE">bin\</text>
-  <text class="t" x="290" y="248" font-size="11.5" fill="#8C94A8">движок zapret и драйвер WinDivert</text>
+  <text x="128" y="252" fill="#B9BFCE">bin\</text>
+  <text class="t" x="310" y="252" font-size="11.5" fill="#8C94A8">движок zapret и драйвер WinDivert</text>
 
-  <g transform="translate(52,260)">
+  <g transform="translate(92,264)">
     <path d="M0 4a4 4 0 0 1 4-4h7l4 5h9a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.45"/>
   </g>
-  <text x="86" y="274" fill="#B9BFCE">lists\</text>
-  <text class="t" x="290" y="274" font-size="11.5" fill="#8C94A8">списки сайтов, которые обходит программа</text>
+  <text x="128" y="278" fill="#B9BFCE">lists\</text>
+  <text class="t" x="310" y="278" font-size="11.5" fill="#8C94A8">списки сайтов, которые обходит программа</text>
 
-  <g transform="translate(52,286)">
+  <g transform="translate(92,290)">
     <path d="M0 4a4 4 0 0 1 4-4h7l4 5h9a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.45"/>
   </g>
-  <text x="86" y="300" fill="#B9BFCE">strategies\</text>
-  <text class="t" x="290" y="300" font-size="11.5" fill="#8C94A8">22 стратегии обхода — файлы general*.bat</text>
+  <text x="128" y="304" fill="#B9BFCE">strategies\</text>
+  <text class="t" x="310" y="304" font-size="11.5" fill="#8C94A8">22 стратегии обхода — файлы general*.bat</text>
 
-  <g transform="translate(52,312)">
+  <g transform="translate(92,316)">
     <path d="M0 4a4 4 0 0 1 4-4h7l4 5h9a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.45"/>
   </g>
-  <text x="86" y="326" fill="#B9BFCE">warp\</text>
-  <text class="t" x="290" y="326" font-size="11.5" fill="#8C94A8">встроенный туннель Cloudflare WARP</text>
+  <text x="128" y="330" fill="#B9BFCE">warp\</text>
+  <text class="t" x="310" y="330" font-size="11.5" fill="#8C94A8">встроенный туннель Cloudflare WARP</text>
 
-  <g transform="translate(52,338)">
+  <g transform="translate(92,342)">
     <path d="M0 4a4 4 0 0 1 4-4h7l4 5h9a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.45"/>
   </g>
-  <text x="86" y="352" fill="#B9BFCE">docs\</text>
-  <text class="t" x="290" y="352" font-size="11.5" fill="#8C94A8">лицензии сторонних компонентов и документация</text>
+  <text x="128" y="356" fill="#B9BFCE">docs\</text>
+  <text class="t" x="310" y="356" font-size="11.5" fill="#8C94A8">лицензии сторонних компонентов и документация</text>
 
-  <g transform="translate(52,364)">
+  <g transform="translate(92,368)">
     <path d="M0 4a4 4 0 0 1 4-4h8l8 8v14a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#4A5265" fill-opacity="0.25" stroke="#5E6478" stroke-opacity="0.7"/>
   </g>
-  <text x="86" y="378" fill="#B9BFCE">service.bat</text>
-  <text class="t" x="290" y="378" font-size="11.5" fill="#8C94A8">служебный скрипт, его вызывают стратегии</text>
+  <text x="128" y="382" fill="#B9BFCE">service.bat</text>
+  <text class="t" x="310" y="382" font-size="11.5" fill="#8C94A8">служебный скрипт, его вызывают стратегии</text>
 </g>
 </svg>
