@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Установка в три шага: скачать архив, распаковать в C:\Zapret, запустить ZapretStudio.bat">
+<defs>
+  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#17171F"/><stop offset="1" stop-color="#121218"/>
+  </linearGradient>
+  <radialGradient id="glow1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7C5CFF" stop-opacity="0.16"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3FE0A0" stop-opacity="0.16"/><stop offset="1" stop-color="#3FE0A0" stop-opacity="0"/></radialGradient>
+  <style>
+    .t{font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+</defs>
+
+<rect width="900" height="300" rx="22" fill="#0D0D12"/>
+<rect x="0.5" y="0.5" width="899" height="299" rx="21.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.09"/>
+
+<text class="m" x="30" y="34" font-size="9.5" letter-spacing="2.8" fill="#5E6478">УСТАНОВКА ЗА ТРИ ШАГА</text>
+<text class="m" x="870" y="34" font-size="9.5" letter-spacing="1.6" text-anchor="end" fill="#3B4254">WINDOWS 10 / 11</text>
+
+<!-- шаг 1 -->
+<ellipse cx="160" cy="150" rx="120" ry="90" fill="url(#glow1)"/>
+<rect x="30" y="56" width="260" height="196" rx="16" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.08"/>
+<circle cx="60" cy="86" r="13" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.45"/>
+<text class="t" x="60" y="90.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#B9A6FF">1</text>
+<g transform="translate(139,104)">
+  <path d="M0 7a7 7 0 0 1 7-7h19l17 17v32a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="#1B1B24" stroke="#7C5CFF" stroke-opacity="0.55" stroke-width="1.2"/>
+  <path d="M26 0l17 17H26z" fill="#7C5CFF" fill-opacity="0.30"/>
+  <rect x="9" y="15" width="11" height="3" rx="1.5" fill="#7C5CFF" fill-opacity="0.75"/>
+  <rect x="9" y="22" width="11" height="3" rx="1.5" fill="#7C5CFF" fill-opacity="0.55"/>
+  <rect x="9" y="29" width="11" height="3" rx="1.5" fill="#7C5CFF" fill-opacity="0.35"/>
+</g>
+<text class="t" x="160" y="190" font-size="14.5" font-weight="600" text-anchor="middle" fill="#F2F4FA">Скачайте архив</text>
+<text class="m" x="160" y="211" font-size="9.5" text-anchor="middle" fill="#9AA0B4">ZapretStudio-v2.6-full.zip</text>
+<text class="t" x="160" y="231" font-size="10.5" text-anchor="middle" fill="#5E6478">со страницы Releases</text>
+
+<!-- стрелка 1→2 -->
+<path d="M298 154h20" stroke="#7C5CFF" stroke-opacity="0.7" stroke-width="1.6"/>
+<path d="M314 148l9 6-9 6z" fill="#7C5CFF" fill-opacity="0.9"/>
+
+<!-- шаг 2 -->
+<rect x="320" y="56" width="260" height="196" rx="16" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.08"/>
+<circle cx="350" cy="86" r="13" fill="#7C5CFF" fill-opacity="0.14" stroke="#7C5CFF" stroke-opacity="0.45"/>
+<text class="t" x="350" y="90.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#B9A6FF">2</text>
+<g transform="translate(428,108)">
+  <path d="M0 9a9 9 0 0 1 9-9h11l7 8h18a9 9 0 0 1 9 9v24a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z" fill="#1B1B24" stroke="#7C5CFF" stroke-opacity="0.55" stroke-width="1.2"/>
+  <path d="M0 22h54" stroke="#7C5CFF" stroke-opacity="0.22"/>
+  <rect x="12" y="27" width="12" height="2.6" rx="1.3" fill="#7C5CFF" fill-opacity="0.5"/>
+  <rect x="12" y="33" width="8" height="2.6" rx="1.3" fill="#7C5CFF" fill-opacity="0.32"/>
+</g>
+<text class="t" x="450" y="190" font-size="14.5" font-weight="600" text-anchor="middle" fill="#F2F4FA">Распакуйте</text>
+<text class="m" x="450" y="211" font-size="9.5" text-anchor="middle" fill="#9AA0B4">C:\Zapret</text>
+<text class="t" x="450" y="231" font-size="10.5" text-anchor="middle" fill="#5E6478">папка без русских букв</text>
+
+<!-- стрелка 2→3 -->
+<path d="M588 154h20" stroke="#3FE0A0" stroke-opacity="0.7" stroke-width="1.6"/>
+<path d="M604 148l9 6-9 6z" fill="#3FE0A0" fill-opacity="0.9"/>
+
+<!-- шаг 3 -->
+<ellipse cx="740" cy="150" rx="120" ry="90" fill="url(#glow3)"/>
+<rect x="610" y="56" width="260" height="196" rx="16" fill="url(#card)" stroke="#3FE0A0" stroke-opacity="0.22"/>
+<circle cx="640" cy="86" r="13" fill="#3FE0A0" fill-opacity="0.14" stroke="#3FE0A0" stroke-opacity="0.45"/>
+<text class="t" x="640" y="90.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#5FE8B4">3</text>
+<circle cx="740" cy="132" r="30" fill="#3FE0A0" fill-opacity="0.10" stroke="#3FE0A0" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M731 119l19 13-19 13z" fill="#3FE0A0"/>
+<text class="t" x="740" y="190" font-size="14.5" font-weight="600" text-anchor="middle" fill="#F2F4FA">Запустите</text>
+<text class="m" x="740" y="211" font-size="9.5" text-anchor="middle" fill="#9AA0B4">ZapretStudio.bat</text>
+<text class="t" x="740" y="231" font-size="10.5" text-anchor="middle" fill="#5E6478">и нажмите «Да»</text>
+
+<!-- подпись -->
+<text class="t" x="450" y="278" font-size="10.5" text-anchor="middle" fill="#6A7285">Одна папка — всё внутри: программа, движок zapret, стратегии и туннель</text>
+</svg>
