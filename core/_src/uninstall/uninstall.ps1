@@ -311,7 +311,10 @@ function Remove-Leftovers {
 
     # задачи планировщика: автозапуск и запуск с правами
     [void](Quiet 'schtasks.exe' @('/delete', '/tn', 'ZapretStudio', '/f'))
-    [void](Quiet 'schtasks.exe' @('/delete', '/tn', 'ZapretStudio.Launch', '/f'))
+    try {
+        Get-ScheduledTask -TaskName 'ZapretStudio.Launch*' -ErrorAction SilentlyContinue |
+            ForEach-Object { Unregister-ScheduledTask -TaskName $_.TaskName -Confirm:$false -ErrorAction SilentlyContinue }
+    } catch { }
 
     # ярлык
     try {

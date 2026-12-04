@@ -80,6 +80,19 @@ fn xml_escape(s: &str) -> String {
         .replace('>', "&gt;")
 }
 
+// Имя задачи привязано к пути запускатора. После переноса папки, установки
+// поверх старой версии или переименования каталога создаётся своя задача,
+// а не берётся чужая, оставшаяся от прежней сборки.
+fn task_name(exe: &Path) -> String {
+    let path = exe.to_string_lossy().to_lowercase();
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for b in path.as_bytes() {
+        h ^= *b as u64;
+        h = h.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    format!("{}.{:08X}", TASK, (h & 0xFFFF_FFFF) as u32)
+}
+
 fn task_xml(exe: &Path) -> String {
     format!(
         r#"<?xml version="1.0" encoding="UTF-16"?>
@@ -125,7 +138,7 @@ fn task_xml(exe: &Path) -> String {
     )
 }
 
-fn create_task(exe: &Path) -> bool {
+fn create_task(exe: &Path, task: &str) -> bool {
     let file = std::env::temp_dir().join("zs-launch-task.xml");
     let xml = task_xml(exe);
 
@@ -143,7 +156,7 @@ fn create_task(exe: &Path) -> bool {
         &[
             "/create",
             "/tn",
-            TASK,
+            task,
             "/xml",
             &file.to_string_lossy(),
             "/f",
@@ -153,8 +166,12 @@ fn create_task(exe: &Path) -> bool {
     ok
 }
 
-fn run_task() -> bool {
-    run_hidden("schtasks", &["/run", "/tn", TASK])
+fn run_task(task: &str) -> bool {
+    run_hidden("schtasks", &["/run", "/tn", task])
+}
+
+fn drop_task(task: &str) {
+    let _ = run_hidden("schtasks", &["/delete", "/tn", task, "/f"]);
 }
 
 fn resolve(exe: &Path) -> Option<(PathBuf, PathBuf)> {
@@ -232,18 +249,21 @@ fn main() {
         }
     };
 
+    let task = task_name(&exe);
+
     if elevated_run {
         launch(&work, &script);
         return;
     }
 
-    // задача уже создана — идём через неё
-    if !setup_task && run_task() {
+    // задача уже создана для этого пути — идём через неё
+    if !setup_task && run_task(&task) {
         return;
     }
 
     if setup_task {
-        if create_task(&exe) && run_task() {
+        drop_task(TASK);
+        if create_task(&exe, &task) && run_task(&task) {
             return;
         }
         launch(&work, &script);
