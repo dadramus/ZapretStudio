@@ -23,11 +23,11 @@
 
 3. СТОРОННИЕ КОМПОНЕНТЫ И ИХ ЛИЦЕНЗИИ
 3.1. Zapret Studio — графическая оболочка. Права dadramus на сторонние компоненты не распространяются, раздел 2 к ним не применяется. Они распространяются без изменений по лицензиям своих авторов:
-  • zapret (winws.exe) — © bol-van, лицензия MIT — https://github.com/bol-van/zapret
+  • zapret (winws2.exe) — © bol-van, лицензия MIT — https://github.com/bol-van/zapret
   • zapret-discord-youtube (стратегии general*.bat, списки, service.bat) — © Flowseal, лицензия MIT — https://github.com/Flowseal/zapret-discord-youtube
   • WinDivert (WinDivert.dll, WinDivert64.sys) — © basil00, LGPL v3 / GPL v2 — https://github.com/basil00/WinDivert
   • cygwin1.dll — проект Cygwin, LGPL v3 — https://cygwin.com
-3.2. Собственные стратегии Zapret Studio — это наборы параметров для winws, составленные на основе zapret-discord-youtube. Точные условия находятся в файлах лицензий этих проектов.
+3.2. Собственные стратегии Zapret Studio — это наборы параметров для winws2, составленные на основе zapret-discord-youtube. Точные условия находятся в файлах лицензий этих проектов.
 
 4. ДАННЫЕ И СЕТЬ
 4.1. Программа не собирает и никому не передаёт персональные данные (152-ФЗ), в ней нет рекламы и телеметрии. Сетевые запросы идут только к проверяемым сервисам и серверам теста скорости. Настройки хранятся на вашем компьютере, в файле zapret-studio.json.

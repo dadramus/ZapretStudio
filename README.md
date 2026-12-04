@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner-v2.7.svg" alt="Zapret Studio — обход блокировок" width="100%">
+<img src="docs/banner-v2.7.1.svg" alt="Zapret Studio — обход блокировок" width="100%">
 
 # Zapret Studio
 
@@ -65,6 +65,7 @@
 
 **Удобство**
 - ⚙️ Все настройки в одном окне с поиском. Если настройка недоступна — под ней написано простым языком, что именно её выключает и куда нажать.
+- 📺 **Youtube WS** — отдельный профиль zapret 2.0 для googlevideo: видео реже встаёт на загрузке. Тумблер в экспериментальных настройках, включён по умолчанию.
 - 🎨 Оформление: акцентный цвет, фоны, заставка, шрифт и масштаб, режим производительности.
 - 🖥️ Трей, автозапуск с Windows, ярлык на рабочем столе.
 - 📚 Встроенная инструкция и раздел «О создателях».
@@ -89,19 +90,19 @@
 > **Нужно:** Windows 10 или 11 и права администратора. Больше ничего.
 
 <p align="center">
-  <img src="docs/install.svg" alt="Установка в три шага: скачать установщик, установить в C:\Zapret Studio, запустить Zapret Studio 2.7.exe" width="100%">
+  <img src="docs/install.svg" alt="Установка в три шага: скачать установщик, установить в C:\Zapret Studio, запустить Zapret Studio 2.7.1.exe" width="100%">
 </p>
 
 | Шаг | Что сделать |
 |:--:|:--|
-| **1** | **Скачайте установщик** со страницы [Releases](../../releases/latest). `Zapret Studio 2.7 Setup.exe` — полный: оболочка, движок zapret, 22 стратегии и туннель. `ZapretStudio2.7 LITE.exe` — только оболочка, если своя сборка zapret уже стоит |
+| **1** | **Скачайте установщик** со страницы [Releases](../../releases/latest). `Zapret Studio 2.7.1 Setup.exe` — полный: оболочка, движок zapret 2.0, 24 стратегии и туннель. `ZapretStudio2.7.1 LITE.exe` — только оболочка, если своя сборка zapret уже стоит |
 | **2** | **Запустите установщик** и выберите папку без русских букв в пути, например `C:\Zapret Studio`. LITE дополнительно спросит, где лежат ваши стратегии, и возьмёт движок оттуда |
 | **3** | **Запустите программу** с ярлыка на рабочем столе и нажмите «Да» в запросе администратора — он нужен драйверу WinDivert, без него обход не работает |
 
 Что где лежит после установки:
 
 <p align="center">
-  <img src="docs/folder.svg" alt="Что запускать, а что не трогать: Zapret Studio 2.7.exe в корне, всё остальное внутри папки core" width="100%">
+  <img src="docs/folder.svg" alt="Что запускать, а что не трогать: Zapret Studio 2.7.1.exe в корне, всё остальное внутри папки core" width="100%">
 </p>
 
 > **Первый запуск.** Нажмите «Подбор» — программа проверит стратегии и предложит лучшую. Выберите её и нажмите «Запустить». Дальше окно можно свернуть в трей и забыть.
@@ -111,7 +112,7 @@
 
 <br>
 
-Скачайте `ZapretStudio2.7 LITE.exe`. Установщик спросит две вещи: папку, куда ставить, и папку, где лежит ваша сборка zapret. Из второй он возьмёт `bin\`, `lists\` и стратегии `general*.bat`, а движок не тронет — второй раз ничего качаться не будет.
+Скачайте `ZapretStudio2.7.1 LITE.exe`. Установщик спросит две вещи: папку, куда ставить, и папку, где лежит ваша сборка zapret. Из второй он возьмёт `bin\`, `lists\`, стратегии `general*.bat` и папку `lua` (она нужна стратегиям zapret 2.0), а движок не тронет — второй раз ничего качаться не будет.
 
 Подойдёт и папка от Flowseal, и папка от Zapret Studio: пути внутри `.bat` установщик учитывает сам и раскладывает файлы так, чтобы они работали.
 
@@ -124,7 +125,7 @@
 
 <br>
 
-`zapret-original.zip` — оригинальный набор [Flowseal](https://github.com/Flowseal/zapret-discord-youtube): `bin\`, `lists\`, 22 стратегии `general*.bat`, `service.bat` и текст лицензии MIT. Ничего не переименовано и не изменено, запуск — как у автора.
+`zapret-original.zip` — оригинальный набор [Flowseal](https://github.com/Flowseal/zapret-discord-youtube) версии 2.0.0: `bin\`, `lists\`, `lua\`, `utils\`, 24 стратегии `general*.bat`, `service.bat` и текст лицензии MIT. Ничего не переименовано и не изменено, запуск — как у автора.
 
 Нужен, если оболочка не нужна, а нужен чистый zapret.
 
@@ -135,7 +136,7 @@
 
 <br>
 
-Так бывает, если в LITE указали папку без движка или антивирус удалил `winws.exe`. При запуске появится окно «Нужен движок zapret» с двумя кнопками:
+Так бывает, если в LITE указали папку без движка или антивирус удалил `winws2.exe`. При запуске появится окно «Нужен движок zapret» с двумя кнопками:
 
 - **«Найти zapret»** — откроется проводник, выберите папку со скачанным zapret, программа сама перенесёт файлы;
 - **«скачать оригинальный zapret»** — откроет страницу загрузки.
@@ -256,8 +257,8 @@
 
 **Zapret Studio** is a Windows launcher (PowerShell + WPF) for [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube): one-click launch, automatic strategy finder, connection monitoring, auto-recovery, Cloudflare WARP, tray icon and themes.
 
-- **Three downloads:** `Zapret Studio 2.7 Setup.exe` is the full installer (shell, zapret engine, 22 strategies, WARP tunnel). `ZapretStudio2.7 LITE.exe` installs the shell only and pulls the engine from an existing zapret folder. `zapret-original.zip` is the untouched Flowseal bundle, no shell.
-- **Bundled third-party:** the WARP client (`usque`, unofficial) and the Wintun driver live in `core\warp\`. The engine, strategies and WinDivert are not part of this repository — the installer places them in `core\`.
+- **Three downloads:** `Zapret Studio 2.7.1 Setup.exe` is the full installer (shell, zapret 2.0 engine, 24 strategies, WARP tunnel). `ZapretStudio2.7.1 LITE.exe` installs the shell only and pulls the engine from an existing zapret folder. `zapret-original.zip` is the untouched Flowseal 2.0.0 bundle, no shell.
+- **Bundled third-party:** the WARP client (`usque`, unofficial) and the Wintun driver live in `core\warp\`. The engine, strategies, Lua scripts and WinDivert are not part of this repository — the installer places them in `core\`.
 - **No telemetry, plain-text source.** Administrator rights are required only for the WinDivert driver. The launcher is a thin Rust wrapper that elevates and opens the script.
 - **Install:** run the installer, pick a folder without Cyrillic in the path, launch from the desktop shortcut. Uninstall via `core\uninstall.exe`.
 - **License:** © 2026 dadramus, all rights reserved. Free personal use and redistribution of unmodified copies allowed.

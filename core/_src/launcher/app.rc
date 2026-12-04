@@ -1,8 +1,8 @@
 1 ICON "app.ico"
 
 1 VERSIONINFO
-FILEVERSION 2,7,0,0
-PRODUCTVERSION 2,7,0,0
+FILEVERSION 2,7,1,0
+PRODUCTVERSION 2,7,1,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -15,12 +15,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "dadramus"
             VALUE "FileDescription", "Zapret Studio launcher"
-            VALUE "FileVersion", "2.7.0.0"
+            VALUE "FileVersion", "2.7.1.0"
             VALUE "InternalName", "ZapretStudio"
             VALUE "LegalCopyright", "(c) 2026 dadramus"
-            VALUE "OriginalFilename", "Zapret Studio 2.7.exe"
+            VALUE "OriginalFilename", "Zapret Studio 2.7.1.exe"
             VALUE "ProductName", "Zapret Studio"
-            VALUE "ProductVersion", "2.7"
+            VALUE "ProductVersion", "2.7.1"
         END
     END
     BLOCK "VarFileInfo"

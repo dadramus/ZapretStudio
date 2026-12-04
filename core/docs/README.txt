@@ -1,8 +1,8 @@
-﻿ZAPRET STUDIO 2.7
+﻿ZAPRET STUDIO 2.7.1
 Графическая оболочка для zapret: запуск, подбор и слежение за обходом блокировок в одном окне.
 
 ЧТО В ПАПКЕ
-  Zapret Studio 2.7.exe  — запускать этот файл
+  Zapret Studio 2.7.1.exe — запускать этот файл
   core\                  — сама программа, движок zapret и стратегии
 
 УСТАНОВКА
@@ -28,12 +28,14 @@
   • Понятные настройки с поиском и подсказками простым языком.
 
 ФАЙЛЫ
-  Zapret Studio 2.7.exe    — запуск программы (единственный файл, который нужно открывать)
+  Zapret Studio 2.7.1.exe  — запуск программы (единственный файл, который нужно открывать)
   core\ZapretStudio.ps1    — сама программа
   core\uninstall.exe       — удаление программы
   core\strategies\         — стратегии обхода (general*.bat)
   core\bin\                — движок zapret и драйвер WinDivert
   core\lists\              — списки сайтов и адресов для zapret
+  core\lua\                — скрипты zapret 2.0, их подхватывают стратегии
+  core\utils\              — служебные флаги zapret (например, режим Youtube WS)
   core\warp\               — встроенный клиент WARP
   core\service.bat         — служебный скрипт zapret (его вызывают стратегии)
   core\docs\               — этот README и заметки о выпуске
@@ -65,7 +67,7 @@ WARP
   • Встроенному клиенту нужен работающий обход: без zapret MASQUE не пробивается.
 
 ЧАСТЫЕ ПРОБЛЕМЫ
-• Программа не открывается — антивирус мог удалить winws.exe или WinDivert. Верните их из карантина
+• Программа не открывается — антивирус мог удалить движок zapret (winws2.exe) или WinDivert. Верните их из карантина
   и добавьте папку в исключения. Это ложное срабатывание: драйвер перехватывает трафик, поэтому кажется подозрительным.
 • «Стратегии не найдены» — в папке нет core\strategies с файлами general*.bat.
   Запустите установщик заново или положите стратегии туда вручную.
@@ -93,7 +95,7 @@ WARP
 Условия использования — в папке legal: LICENSE.txt, THIRD-PARTY.md, PRIVACY.md.
 
 СТОРОННИЕ КОМПОНЕНТЫ (свои лицензии, не входят в Zapret Studio)
-  zapret (winws)          — bol-van, MIT — https://github.com/bol-van/zapret
+  zapret (winws2)         — bol-van, MIT — https://github.com/bol-van/zapret
   zapret-discord-youtube  — Flowseal, MIT — https://github.com/Flowseal/zapret-discord-youtube
   WinDivert               — basil00, LGPLv3 / GPLv2 — https://github.com/basil00/WinDivert
   cygwin1.dll             — Cygwin, LGPLv3 — https://cygwin.com

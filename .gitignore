@@ -28,6 +28,8 @@ core/warp/*.log
 core/bin/
 core/lists/
 core/strategies/
+core/lua/
+core/utils/
 core/*.bat
 
 # сборочный мусор

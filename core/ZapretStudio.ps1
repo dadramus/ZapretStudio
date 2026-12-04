@@ -4,7 +4,7 @@
 #  Лицензия: открытая лицензия (ст. 1286.1 ГК РФ), см. legal\LICENSE.txt и кнопку «О создателях».
 # ---------------------------------------------------------------------
 #  Zapret Studio - красивый лаунчер стратегий для zapret-discord-youtube
-#  Запуск: двойной щелчок по «Zapret Studio 2.7.exe» в корне. Программа, стратегии и движок — в папке core
+#  Запуск: двойной щелчок по «Zapret Studio 2.7.1.exe» в корне. Программа, стратегии и движок — в папке core
 #  >>> ZAPRET STUDIO 2.0, сборка 18: только чистая утилита и голые стратегии zapret. Добавлен WARP (режимы WARP / WARP+DoH / только DoH, протокол авто/MASQUE/WireGuard, живой статус, туториал) и окно «что нового». Убраны: Warframe, генокод, авторские стратегии, Telegram-прокси. Подсказки у недоступных настроек переписаны простым языком. <<<
 # =====================================================================
 $ErrorActionPreference = 'Stop'
@@ -188,7 +188,7 @@ $script:SpCode = {
             </Grid>
           </Border>
         </StackPanel>
-        <TextBlock Text="Zapret Studio 2.7  ·  dadramus  ©  2026  ·  щелчок — пропустить" FontSize="10" Foreground="#5E6380" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
+        <TextBlock Text="Zapret Studio 2.7.1  ·  dadramus  ©  2026  ·  щелчок — пропустить" FontSize="10" Foreground="#5E6380" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
       </Grid>
     </Border>
   </Grid>
@@ -912,9 +912,22 @@ function Splash-Hide($el) {
     $el.Opacity = 0
 }
 
+# процессы движка: в 2.0 это winws2.exe, в старых сборках zapret — winws.exe.
+# LITE ставится поверх чужой папки, поэтому поддерживаем оба имени.
+function Get-WinwsProcs {
+    $r = @()
+    foreach ($n in 'winws2', 'winws') {
+        try { $r += @([Diagnostics.Process]::GetProcessesByName($n)) } catch { }
+    }
+    return $r
+}
+
 function Test-ZapretPresent {
     try {
-        $bin = Test-Path -LiteralPath (Join-Path $script:AppDir 'bin\winws.exe')
+        $bin = $false
+        foreach ($exe in 'winws2.exe', 'winws.exe') {
+            if (Test-Path -LiteralPath (Join-Path $script:AppDir ('bin\' + $exe))) { $bin = $true; break }
+        }
         $bats = @(Get-ChildItem -LiteralPath $script:AppDir -Filter 'general*.bat' -File -ErrorAction SilentlyContinue)
         if ($bats.Count -eq 0) { $bats = @(Get-ChildItem -LiteralPath (Join-Path $script:AppDir 'strategies') -Filter 'general*.bat' -File -ErrorAction SilentlyContinue) }
         return ($bin -and $bats.Count -gt 0)
@@ -926,7 +939,7 @@ function Show-NoZapretState {
     try {
         if ($script:Running) {
             $StatusText.Text = 'Обход запущен другой копией'; $StatusText.Foreground = $Win.Resources['WarnBrush']
-            $StrategyText.Text = 'winws.exe работает не из этой папки — управлять им отсюда нельзя'
+            $StrategyText.Text = 'Движок zapret запущен из другой папки — управлять им отсюда нельзя'
         } else {
             $StatusText.Text = 'Нет zapret'; $StatusText.Foreground = $Win.Resources['WarnBrush']
             $StrategyText.Text = 'Добавьте движок: перезапустите программу и нажмите «Найти zapret»'
@@ -1167,7 +1180,7 @@ function Start-SplashZS([string]$acc, [switch]$Preview) {
   <Grid>
     <Border CornerRadius="30" Background="#0C0C12" BorderBrush="#1FFFFFFF" BorderThickness="1"/>
     <Border x:Name="VerPill" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,22,0,0" CornerRadius="8" Padding="10,3" Background="#12FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1">
-      <TextBlock Text="v2.7" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Foreground="#FBBF24"/>
+      <TextBlock Text="v2.7.1" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Foreground="#FBBF24"/>
     </Border>
 
     <TextBlock x:Name="Boot" Text="Загружаю…" Visibility="Collapsed" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" Foreground="#6E6E7E" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -1617,7 +1630,7 @@ $Defaults = [ordered]@{
     KeepAlive = $true; TestMode = 'target'
     Simple = $false; ExpTurbo = $false; ExpGame = $false; ExpInstant = $false
     Boost = $false; Splash = $true; AutoPing = $true; Sound = $false; ExpDnsWarm = $false; ExpFavOnly = $false
-    LivePing = 15; PingSpeed = $true; ExpThrottle = $false; ExpEarly = $false; ExpNoQuic = $false
+    LivePing = 15; PingSpeed = $true; ExpThrottle = $false; ExpEarly = $false; ExpNoQuic = $false; ExpYtWs = $true
     Preset = ''
 }
 $Cfg = @{}
@@ -1643,7 +1656,7 @@ $Cfg.Compact = [bool]$Cfg.Compact; $Cfg.ShowDesc = [bool]$Cfg.ShowDesc; $Cfg.Kee
 if (@('target', 'full', 'urgent') -notcontains [string]$Cfg.TestMode) { $Cfg.TestMode = 'target' }
 $Cfg.Simple = [bool]$Cfg.Simple; $Cfg.ExpTurbo = [bool]$Cfg.ExpTurbo; $Cfg.ExpGame = [bool]$Cfg.ExpGame; $Cfg.ExpInstant = [bool]$Cfg.ExpInstant
 $Cfg.Boost = [bool]$Cfg.Boost; $Cfg.Splash = [bool]$Cfg.Splash; $Cfg.AutoPing = [bool]$Cfg.AutoPing; $Cfg.Sound = [bool]$Cfg.Sound; $Cfg.ExpDnsWarm = [bool]$Cfg.ExpDnsWarm; $Cfg.ExpFavOnly = [bool]$Cfg.ExpFavOnly
-$Cfg.LivePing = [Math]::Max(0, [Math]::Min(300, [int]$Cfg.LivePing)); $Cfg.PingSpeed = [bool]$Cfg.PingSpeed; $Cfg.ExpThrottle = [bool]$Cfg.ExpThrottle; $Cfg.ExpEarly = [bool]$Cfg.ExpEarly; $Cfg.ExpNoQuic = [bool]$Cfg.ExpNoQuic
+$Cfg.LivePing = [Math]::Max(0, [Math]::Min(300, [int]$Cfg.LivePing)); $Cfg.PingSpeed = [bool]$Cfg.PingSpeed; $Cfg.ExpThrottle = [bool]$Cfg.ExpThrottle; $Cfg.ExpEarly = [bool]$Cfg.ExpEarly; $Cfg.ExpNoQuic = [bool]$Cfg.ExpNoQuic; $Cfg.ExpYtWs = [bool]$Cfg.ExpYtWs
 if (@('warp', 'warp+doh', 'doh') -notcontains [string]$Cfg.WarpMode) { $Cfg.WarpMode = 'warp' }
 if (@('auto', 'masque', 'wireguard') -notcontains [string]$Cfg.WarpProto) { $Cfg.WarpProto = 'auto' }
 $Cfg.Favorites = @($Cfg.Favorites | Where-Object { $_ })
@@ -1687,7 +1700,7 @@ function Hex($c) { '#{0:X2}{1:X2}{2:X2}' -f $c.R, $c.G, $c.B }
 function GStop($c, [double]$o) { $g = New-Object System.Windows.Media.GradientStop; $g.Color = $c; $g.Offset = $o; $g }
 $Xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Zapret Studio 2.7" Width="1000" Height="690" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Title="Zapret Studio 2.7.1" Width="1000" Height="690" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="CanResize" MinWidth="900" MinHeight="620" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
         Foreground="{DynamicResource TextBrush}" UseLayoutRounding="True" SnapsToDevicePixels="True">
 <Window.Resources>
@@ -1962,7 +1975,7 @@ $Xaml = @'
         <TextBlock Text="Zapret Studio" FontWeight="Bold" FontSize="15" Margin="12,0,0,0" VerticalAlignment="Center"/>
         <Button x:Name="BtnAbout" Style="{StaticResource LinkBtn}" FontSize="12" Content="О создателях" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="Автор, авторские права и лицензия"/>
         <Button x:Name="BtnGit" Style="{StaticResource LinkBtn}" FontSize="12" Content="Мы на GitHub ↗" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="github.com/dadramus/ZapretStudio — исходники, обновления, идеи и баг-репорты"/>
-        <Border x:Name="VerPill" CornerRadius="7" Background="#18FFFFFF" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" Padding="7,1" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="Zapret Studio 2.7"><TextBlock Text="v2.7" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SubBrush}"/></Border>
+        <Border x:Name="VerPill" CornerRadius="7" Background="#18FFFFFF" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" Padding="7,1" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="Zapret Studio 2.7.1"><TextBlock Text="v2.7.1" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SubBrush}"/></Border>
       </StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center">
         <Button x:Name="BtnPin" Style="{StaticResource TitleBtn}" Content="&#xE718;" ToolTip="Поверх всех окон"/>
@@ -2273,6 +2286,8 @@ $Xaml = @'
                 <Toggle Name="ChkEarly" Title="Ранний сигнал" Sub="Живой пинг дважды не достучался до сервиса: проверка связи сразу, без ожидания расписания"/>
                 <StackPanel Margin="0,18,0,12"><TextBlock Text="БЕЗ QUIC" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/><Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="0,6,0,0"/></StackPanel>
                 <Toggle Name="ChkNoQuic" Title="Без QUIC (YouTube стабильнее)" Sub="Запрещает UDP 443 в брандмауэре: браузер идёт по TCP, который обходится надёжнее. Голос Discord не затрагивает"/>
+                <StackPanel Margin="0,18,0,12"><TextBlock Text="YOUTUBE WS" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/><Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="0,6,0,0"/></StackPanel>
+                <Toggle Name="ChkYtWs" Title="Youtube WS (видео грузится ровнее)" Sub="Отдельный профиль для googlevideo: видео на YouTube реже встаёт на загрузке, но скорость может быть чуть ниже. Включён по умолчанию"/>
                 <StackPanel x:Name="StabHelp"/>
                 <StackPanel Margin="0,18,0,12"><TextBlock Text="БРАУЗЕР" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/><Border Height="1" Background="{DynamicResource StrokeBrush}" Margin="0,6,0,0"/></StackPanel>
                 <Grid Margin="0,0,0,8">
@@ -2533,7 +2548,7 @@ $Xaml = @'
                 <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{DynamicResource OnAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Border>
               <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="Zapret Studio 2.7" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
+                <TextBlock Text="Zapret Studio 2.7.1" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
                 <TextBlock Text="чем отличается от оригинального zapret" FontSize="11" Foreground="{DynamicResource SubBrush}"/>
               </StackPanel>
             </StackPanel>
@@ -2626,7 +2641,7 @@ $Xaml = @'
                 <Border CornerRadius="14" BorderThickness="1" BorderBrush="{DynamicResource StrokeBrush}" Background="{DynamicResource PanelBrush}" Padding="16,14" Margin="0,0,0,10">
                   <StackPanel>
                     <TextBlock Text="Zapret Studio" FontSize="20" FontWeight="Bold"/>
-                    <TextBlock Text="Zapret Studio 2.7" FontSize="11" FontWeight="Bold" Foreground="#F59E0B" Margin="0,2,0,12"/>
+                    <TextBlock Text="Zapret Studio 2.7.1" FontSize="11" FontWeight="Bold" Foreground="#F59E0B" Margin="0,2,0,12"/>
                     <UniformGrid Columns="2">
                     <Border x:Name="BadgeDad" CornerRadius="12" BorderThickness="2" BorderBrush="{DynamicResource AccentBrush}" Padding="12,10" Margin="0,0,6,0" Cursor="Hand" Background="#14FFFFFF" RenderTransformOrigin="0.5,0.5" ToolTip="Нажмите — открыть Discord">
                         <Border.RenderTransform><TransformGroup><ScaleTransform/><TranslateTransform/></TransformGroup></Border.RenderTransform>
@@ -2709,7 +2724,7 @@ $Xaml = @'
                 <TextBlock Text="2.5. При нарушении условий лицензия прекращается. Правообладатель вправе требовать прекращения нарушения и выплаты компенсации (ст. 1252, 1301 ГК РФ)." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="3. СТОРОННИЕ КОМПОНЕНТЫ И ИХ ЛИЦЕНЗИИ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,12,0,6"/>
                 <TextBlock Text="3.1. Zapret Studio — графическая оболочка. Права dadramus на сторонние компоненты не распространяются. Раздел 2 на них не действует: они распространяются без изменений по лицензиям своих авторов:" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                <TextBlock Text="• zapret (winws.exe) — © bol-van, лицензия MIT · github.com/bol-van/zapret" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <TextBlock Text="• zapret (winws2.exe) — © bol-van, лицензия MIT · github.com/bol-van/zapret" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="• zapret-discord-youtube (стратегии general*.bat, списки, service.bat) — © Flowseal, лицензия MIT · github.com/Flowseal/zapret-discord-youtube" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="• WinDivert (WinDivert.dll, WinDivert64.sys) — © basil00, LGPL v3 / GPL v2 · github.com/basil00/WinDivert" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="• cygwin1.dll — проект Cygwin, LGPL v3 · cygwin.com" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
@@ -2790,7 +2805,7 @@ $script:TogIcons = @{
     ChkGlow = 0x2728; ChkBlur = 0x1F32B; ChkCompact = 0x1F4D0; ChkDesc = 0x1F4DD; ChkTray = 0x1F4E5; ChkAutoLast = 0x23EF
     ChkWinStart = 0x1F4BB; ChkTop = 0x1F4CC; ChkSplash = 0x1F3AC; ChkSound = 0x1F514; ChkStopExit = 0x23F9; ChkPingSpeed = 0x1F4F6
     ChkAutoPing = 0x23F1; ChkMon = 0x1F4E1; ChkAutoFix = 0x1F6E0; ChkHide = 0x1F648; ChkKeep = 0x1F517
-    ChkPerf = 0x26A1; ChkInstant = 0x1F501; ChkThrottle = 0x1F40C; ChkEarly = 0x1F6A8; ChkNoQuic = 0x1F9F1
+    ChkPerf = 0x26A1; ChkInstant = 0x1F501; ChkThrottle = 0x1F40C; ChkEarly = 0x1F6A8; ChkNoQuic = 0x1F9F1; ChkYtWs = 0x1F4FA
     ChkTurbo = 0x1F680; ChkDnsWarm = 0x1F525; ChkFlushDns = 0x1F9F9; ChkFavOnly = 0x2B50; ChkGame = 0x1F579; ChkSimple = 0x1F331
 }
 function Get-TogIcon([string]$n) { $c = $script:TogIcons[$n]; if (-not $c) { $c = 0x2699 }; [char]::ConvertFromUtf32([int]$c) }
@@ -2842,7 +2857,7 @@ foreach ($n in 'RenamePanel','RenameBox','RenFile','RenChip','BtnRenReset','BtnR
     'RingPulse','RingWave','WaveScale','OrbScale','GlyphScale','StratMove','SloganText','PingText','BtnPing','BtnWarp','OrbCore','OrbGlyph','StatusText','StrategyText','UptimeText','BtnToggle','BtnRestart','TabLog','TabLook','TabSet','PageLog','PageLook','PageSet','LogHost','LogScroll','LogEmpty','FltAll','FltKey','FltBad','BtnLogClear','BtnLogCopy',
     'AccentDots','BgDots','SlR','SlG','SlB','HexAccent','HexBg','SlOpacity','SlPanel','SlGrad','SlRadius','ChkGlow','ChkBlur','BtnResetLook',
     'ChkTray','ChkAutoLast','ChkStopExit','ChkHide','ChkTop','ChkWinStart','FolderText','BtnFolder','BtnRescan','BtnOpen',
-    'LbSlR','LbSlG','LbSlB','LbSlOpacity','LbSlPanel','LbSlGrad','LbSlRadius','TabFont','PageFont','FontList','FontSearch','FontSearchHint','FontNow','FontSample','SlFont','LbSlFont','TxtPanel','TxtListHost','BtnTxtPick','BtnTxtClose','TxtNow','TxtNowSub','TxtSwatch','HexTxt','BtnHexTxt','BtnTextAuto','ChkCompact','ChkDesc','BtnResetFont','TabHelp','PageHelp','HelpHost','TabExp','PageExp','BtnSimple','SimpleText','ChkTurbo','ChkGame','ChkInstant','TurboHelp','GameHelp','InstantHelp','ChkSplash','ChkAutoPing','ChkSound','ChkDnsWarm','ChkFavOnly','BtnBoost','BtnUnboost','BoostState','BoostHelp','ExtraHelp','LiveText','SlLive','LbSlLive','ChkPingSpeed','SgMain','SgNet','SgSys','SetGrpMain','SetGrpNet','SetGrpSys','EgPick','EgStab','EgSpeed','EgGame','ExpGrpPick','ExpGrpStab','ExpGrpSpeed','ExpGrpGame','ChkThrottle','ChkEarly','ChkNoQuic','StabHelp','BtnCfgExport','BtnCfgImport','BtnCfgFolder','GameState','ColLeft','ColOrb','OrbHost','SearchRow','CountText','BtnSort','BtnAbout','AboutPanel','BtnAboutClose','ChkKeep','ModeTarget','ModeFull','ModeUrgent','ModeDesc','BgFx','BgPanel','BgListHost','BtnBgPick','BtnBgClose','BgNow','BgNowSub','BgThumb','IntroChips','BtnIntroPreview','ChkFlushDns','BadgeDad','BadgeKol','PopDad','PopKol','PopDadCard','PopKolCard','NickDad','NickKol','DiscDad','DiscKol','AboutToast','BtnGit','HelpPop','HelpPopCard','HelpPopIcon','HelpPopSec','HelpPopTitle','HelpPopBody','OnbPanel','OnbScale','OnbStepText','OnbDot1','OnbDot2','OnbDot3','OnbBack','OnbNext','OnbBody','OnbSlide','OnbStep1','OnbStep2','OnbStep3','OnbLic','OnbAgree','OnbTour','OnbFx','OnbHalo','OnbHaloScale','OnbShieldScale','OnbCheck','OnbLuck','OnbLuckSub','TabGrid','TabPill','MainArea','SetHub','SetBack','SetFound','SetSearch','SetSearchHint','SetSearchClear','SetPingText','BtnSetPing','SetNav','SetScroll','SetContent','SetNoHits','VerPill') {
+    'LbSlR','LbSlG','LbSlB','LbSlOpacity','LbSlPanel','LbSlGrad','LbSlRadius','TabFont','PageFont','FontList','FontSearch','FontSearchHint','FontNow','FontSample','SlFont','LbSlFont','TxtPanel','TxtListHost','BtnTxtPick','BtnTxtClose','TxtNow','TxtNowSub','TxtSwatch','HexTxt','BtnHexTxt','BtnTextAuto','ChkCompact','ChkDesc','BtnResetFont','TabHelp','PageHelp','HelpHost','TabExp','PageExp','BtnSimple','SimpleText','ChkTurbo','ChkGame','ChkInstant','TurboHelp','GameHelp','InstantHelp','ChkSplash','ChkAutoPing','ChkSound','ChkDnsWarm','ChkFavOnly','BtnBoost','BtnUnboost','BoostState','BoostHelp','ExtraHelp','LiveText','SlLive','LbSlLive','ChkPingSpeed','SgMain','SgNet','SgSys','SetGrpMain','SetGrpNet','SetGrpSys','EgPick','EgStab','EgSpeed','EgGame','ExpGrpPick','ExpGrpStab','ExpGrpSpeed','ExpGrpGame','ChkThrottle','ChkEarly','ChkNoQuic','ChkYtWs','StabHelp','BtnCfgExport','BtnCfgImport','BtnCfgFolder','GameState','ColLeft','ColOrb','OrbHost','SearchRow','CountText','BtnSort','BtnAbout','AboutPanel','BtnAboutClose','ChkKeep','ModeTarget','ModeFull','ModeUrgent','ModeDesc','BgFx','BgPanel','BgListHost','BtnBgPick','BtnBgClose','BgNow','BgNowSub','BgThumb','IntroChips','BtnIntroPreview','ChkFlushDns','BadgeDad','BadgeKol','PopDad','PopKol','PopDadCard','PopKolCard','NickDad','NickKol','DiscDad','DiscKol','AboutToast','BtnGit','HelpPop','HelpPopCard','HelpPopIcon','HelpPopSec','HelpPopTitle','HelpPopBody','OnbPanel','OnbScale','OnbStepText','OnbDot1','OnbDot2','OnbDot3','OnbBack','OnbNext','OnbBody','OnbSlide','OnbStep1','OnbStep2','OnbStep3','OnbLic','OnbAgree','OnbTour','OnbFx','OnbHalo','OnbHaloScale','OnbShieldScale','OnbCheck','OnbLuck','OnbLuckSub','TabGrid','TabPill','MainArea','SetHub','SetBack','SetFound','SetSearch','SetSearchHint','SetSearchClear','SetPingText','BtnSetPing','SetNav','SetScroll','SetContent','SetNoHits','VerPill') {
     Set-Variable -Name $n -Value (N $n) -Scope Script
 }
 
@@ -3164,9 +3179,9 @@ function Ensure-IconFile {
 
 function Get-LaunchCmd {
     # запускатор рядом с core: сам поднимает права, консоли не видно
-    $exe = Join-Path (Split-Path -Parent $script:AppDir) 'Zapret Studio 2.7.exe'
+    $exe = Join-Path (Split-Path -Parent $script:AppDir) 'Zapret Studio 2.7.1.exe'
     if (Test-Path -LiteralPath $exe) {
-        return @{ File = $exe; Args = ''; Short = 'Zapret Studio 2.7.exe' }
+        return @{ File = $exe; Args = ''; Short = 'Zapret Studio 2.7.1.exe' }
     }
     $vbs = Join-Path $script:AppDir 'ZapretStudio.vbs'
     if (Test-Path -LiteralPath $vbs) {
@@ -3273,9 +3288,10 @@ function Update-TrayIcon {
 # ---------------------------------------------------------------- стратегии
 function Sort-Key([string]$n) { [regex]::Replace($n.ToLower(), '\d+', { param($m) $m.Value.PadLeft(6, '0') }) }
 
-# стратегия - это .bat, внутри которого запускается winws.exe (так в список не попадают ZapretStudio.bat и прочие служебные файлы)
+# стратегия - это .bat, внутри которого запускается winws2.exe (в старых сборках zapret — winws.exe);
+# так в список не попадают служебные файлы вроде service.bat
 function Test-IsStrategyFile([string]$path) {
-    try { return ([IO.File]::ReadAllText($path) -match 'winws\.exe') } catch { return $true }
+    try { return ([IO.File]::ReadAllText($path) -match 'winws2?\.exe') } catch { return $true }
 }
 
 function Find-Strategies {
@@ -3537,7 +3553,7 @@ function Save-Rename([bool]$reset) {
 
 # ---------------------------------------------------------------- запуск / остановка
 function Stop-Zapret([switch]$Full) {
-    Get-Process -Name winws -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Get-Process -Name winws,winws2 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     if ($Full) {
         foreach ($svc in 'WinDivert', 'WinDivert14') {
             try { Start-Process sc.exe -ArgumentList "stop $svc" -WindowStyle Hidden -Wait } catch { }
@@ -3563,7 +3579,7 @@ function New-PatchedBat($st) {
         }
         $i0 = -1
         for ($i = 0; $i -lt $lines.Count; $i++) {
-            if ($lines[$i] -match 'winws\.exe' -and $lines[$i] -notmatch '^\s*(rem\b|::)') { $i0 = $i; break }
+            if ($lines[$i] -match 'winws2?\.exe' -and $lines[$i] -notmatch '^\s*(rem\b|::)') { $i0 = $i; break }
         }
         if ($i0 -lt 0) { return $null }
         $iEnd = $i0
@@ -3899,7 +3915,7 @@ function Stop-Test {
 }
 
 function Test-WinwsUp {
-    $p = [Diagnostics.Process]::GetProcessesByName('winws')
+    $p = Get-WinwsProcs
     $r = ($p.Count -gt 0)
     foreach ($x in $p) { $x.Dispose() }
     return $r
@@ -4990,7 +5006,7 @@ function Get-RunningGame {
     return ''
 }
 function Set-WinwsPrio([string]$cls) {
-    foreach ($p in [Diagnostics.Process]::GetProcessesByName('winws')) {
+    foreach ($p in (Get-WinwsProcs)) {
         try { if ([string]$p.PriorityClass -ne $cls) { $p.PriorityClass = $cls } } catch { }
         try { $p.Dispose() } catch { }
     }
@@ -5411,6 +5427,30 @@ function Set-NoQuic([bool]$on) {
     } catch { Log ('Без QUIC: не получилось (нужны права администратора): ' + $_.Exception.Message); return $false }
 }
 
+# Youtube WS: отдельный профиль для googlevideo в zapret 2.0.
+# Состояние живёт в файле core\utils\youtube_ws.enabled, его читает service.bat.
+# Файла нет — режим включён, так задумано у самого zapret.
+function Get-YtWsMode {
+    try {
+        $p = Join-Path $script:AppDir 'utils\youtube_ws.enabled'
+        if (-not (Test-Path -LiteralPath $p)) { return 'ws-disorder' }
+        $t = [IO.File]::ReadAllText($p)
+        if ($t -match 'mode=([a-z0-9\-]+)') { return $Matches[1] }
+    } catch { }
+    return 'ws-disorder'
+}
+function Set-YtWs([bool]$on) {
+    try {
+        $dir = Join-Path $script:AppDir 'utils'
+        if (-not (Test-Path -LiteralPath $dir)) { [void](New-Item -ItemType Directory -Path $dir -Force) }
+        $p = Join-Path $dir 'youtube_ws.enabled'
+        $mode = 'disabled'
+        if ($on) { $mode = Get-YtWsMode; if ($mode -eq 'disabled') { $mode = 'ws-disorder' } }
+        [IO.File]::WriteAllText($p, ('mode=' + $mode + "`r`n"), (New-Object System.Text.UTF8Encoding $false))
+        return $true
+    } catch { Log ('Youtube WS: не удалось записать настройку: ' + $_.Exception.Message); return $false }
+}
+
 # копия настроек
 function Export-Cfg {
     Save-Settings
@@ -5581,7 +5621,7 @@ function Build-Help {
             @('📖', 'Подробнее в карточках', 'Коротко — сразу, подробно — по щелчку.', '• В настройках у каждой карточки видна только короткая подпись.¶• Ссылка «Подробнее ▾» раскрывает полное описание прямо в карточке, «Свернуть ▴» прячет обратно. Тумблер при этом не переключается.¶• Поиск по настройкам ищет и по этим описаниям.'),
             @('📋', 'Отчёт для разработчика', 'Ссылка «Отчёт» внизу окна.', '• Копирует в буфер: версию программы, версию Windows, состояние обхода, стратегию, проверку файлов и последние 150 строк журнала.¶• Имя пользователя Windows заменяется на «<пользователь>». Ничего никуда не отправляется — вы сами вставляете текст (Ctrl+V) в Discord или в issue на GitHub.¶• При каждом запуске программа сама проверяет, на месте ли winws.exe, WinDivert и стратегии. Если антивирус что-то удалил, в журнале будет красная строка с подсказкой.'),
             @('🔣', 'Значки в журнале', 'Тема записи видна сразу, двойной клик — копия.', '• 🚀 запуск и стратегии, ⏹ остановка, 🔍 подбор, 📶 пинг и скорость, 📡 слежение и сбои, 🌐 DNS, 🧱 QUIC, 🐌 душилка РКН, 📁 файлы, ⚙️ настройки.¶• Цветной кружок слева по-прежнему показывает важность: ✓ успех, ! предупреждение, ✕ ошибка.¶• Двойной клик по строке копирует её вместе со временем — удобно скинуть одну ошибку.'),
-            @('✅', 'Версия 2.7 и правила', 'Бесплатная сборка: что можно, а что нельзя.', '• Zapret Studio 2.7 — публичный релиз. Программа бесплатная, телеметрии нет, всё работает на вашем компьютере.¶• Нельзя продавать, сдавать в аренду и встраивать в платные продукты.¶• Передавать можно: архив целиком, без изменений, со всеми файлами лицензий.¶• Изменённые сборки не должны называться Zapret Studio.¶• Полные условия — в окне «О создателях» и в файле legal\LICENSE.txt.'),
+            @('✅', 'Версия 2.7.1 и правила', 'Бесплатная сборка: что можно, а что нельзя.', '• Zapret Studio 2.7 — публичный релиз. Программа бесплатная, телеметрии нет, всё работает на вашем компьютере.¶• Нельзя продавать, сдавать в аренду и встраивать в платные продукты.¶• Передавать можно: архив целиком, без изменений, со всеми файлами лицензий.¶• Изменённые сборки не должны называться Zapret Studio.¶• Полные условия — в окне «О создателях» и в файле legal\LICENSE.txt.'),
             @('📶', 'Строка пинга', 'Одна строка: цветной пинг каждого сервиса и мини-график.', '• Зелёный — до 90 мс, жёлтый — до 160 мс, красный — медленно или нет ответа.¶• Справа столбики последних 14 проверок: ровные — связь стабильна, скачут — интернет плавает.¶• Интервал проверки — Настройки → Связь и пинг.'),
             @('📊', 'Итог сессии', 'При остановке обхода в журнале появляется короткая сводка.', '• Сколько работал обход, средний и лучший пинг, сколько раз менялась стратегия.¶• Удобно сравнивать стратегии и прикладывать к баг-репорту.'),
             @('🛡️', 'VPN рядом с обходом', 'Если включён VPN, программа предупредит в журнале.', '• WireGuard, OpenVPN, Amnezia, Outline, WARP, Hiddify и другие могут перехватывать трафик до обхода.¶• Если сайты не открываются — оставьте что-то одно: VPN или Zapret Studio.¶• Предупреждение пишется один раз за запуск программы.'),
@@ -5868,6 +5908,16 @@ $ChkNoQuic.Add_Click({
     $want = [bool]$ChkNoQuic.IsChecked
     if (Set-NoQuic $want) { $Cfg.ExpNoQuic = $want } else { $Cfg.ExpNoQuic = Test-NoQuic; $ChkNoQuic.IsChecked = $Cfg.ExpNoQuic }
     Request-Save
+})
+$ChkYtWs.Add_Click({
+    $want = [bool]$ChkYtWs.IsChecked
+    if (Set-YtWs $want) {
+        $Cfg.ExpYtWs = $want; Request-Save
+        if ($want) { Log 'Эксперимент: Youtube WS включён — отдельный профиль для googlevideo' } else { Log 'Эксперимент: Youtube WS выключен' }
+        if ($script:Running -and $script:Active -and -not $script:Testing) { Start-Strategy $script:Active }
+    } else {
+        $ChkYtWs.IsChecked = ((Get-YtWsMode) -ne 'disabled')
+    }
 })
 $ChkInstant.Add_Click({ Sync-Conflicts })
 $ChkMon.Add_Click({ Sync-Conflicts })
@@ -6190,7 +6240,7 @@ function Tune-Winws {
     if (($script:TuneTick % 5) -ne 1) { return }
     $want = 'AboveNormal'
     if ($Cfg.ExpGame -and $script:GameActive) { $want = 'High' }
-    foreach ($p in [Diagnostics.Process]::GetProcessesByName('winws')) {
+    foreach ($p in (Get-WinwsProcs)) {
         try {
             $pc = [string]$p.PriorityClass
             if ($pc -ne $want -and $pc -ne 'High' -and $pc -ne 'RealTime') { $p.PriorityClass = $want }
@@ -6600,7 +6650,7 @@ $Win.Add_Closing({ param($sender, $ev)
 $StatusTimer = New-Object System.Windows.Threading.DispatcherTimer
 $StatusTimer.Interval = [TimeSpan]::FromMilliseconds(1000)
 $StatusTimer.Add_Tick({
-    $procs = [Diagnostics.Process]::GetProcessesByName('winws')
+    $procs = Get-WinwsProcs
     $run = $procs.Count -gt 0
     if ($run) { try { Tune-Winws } catch { } }
     foreach ($p in $procs) { $p.Dispose() }
@@ -6673,6 +6723,7 @@ $ChkPingSpeed.IsChecked = [bool]$Cfg.PingSpeed; $ChkThrottle.IsChecked = [bool]$
 $script:QuicNow = Test-NoQuic
 if ($Cfg.ExpNoQuic -and -not $script:QuicNow) { $script:QuicNow = Set-NoQuic $true }
 $ChkNoQuic.IsChecked = [bool]$script:QuicNow; $Cfg.ExpNoQuic = [bool]$script:QuicNow
+$ChkYtWs.IsChecked = ((Get-YtWsMode) -ne 'disabled'); $Cfg.ExpYtWs = [bool]$ChkYtWs.IsChecked
 try { Build-StabHelp } catch { }
 Sync-Conflicts
 Load-Branding; Set-WindowIcons; Update-TrayIcon
@@ -6759,6 +6810,7 @@ $script:DetailText = @{
     ChkThrottle  = 'Бывает, что сайт открывается, а видео или файлы обрываются на первых 16–20 КБ — так РКН «душит» сервис. Программа замечает именно такую картину и меняет стратегию на ту, что эту душилку пробивает.'
     ChkEarly     = 'Если живой пинг два раза подряд не достучался до сервиса, проверка связи запускается сразу, а не по расписанию. Сбой замечается за секунды, а не за минуты.'
     ChkNoQuic    = 'Запрещает в брандмауэре Windows UDP 443 (QUIC). Браузер переходит на обычный TCP, который обход пробивает надёжнее: YouTube реже встаёт и меньше обрывается. Голос Discord это не затрагивает. Выключение убирает правило.'
+    ChkYtWs      = 'В zapret 2.0 появился отдельный профиль для googlevideo: программа договаривается с сервером YouTube о размере окна и видео реже встаёт на загрузке. Цена — чуть меньшая скорость, зато без «крутится и не играет». Включён по умолчанию. Если во время подбора статус YouTube показывает не то — проверьте загрузку видео вручную: при включённом режиме проверка адреса может врать.'
     ChkTurbo     = 'Короткие таймауты и быстрый прогрев, но проверяются ВСЕ стратегии. В «только нужной» потом идёт финал по пингу среди лучших, и победитель включается сам. В полной проверке просто ускоряет каждую.'
     ChkDnsWarm   = 'Программа заранее держит адреса ваших сервисов в кэше DNS. Первый заход на сайт открывается без паузы на поиск адреса.'
     ChkFlushDns  = 'Перед запуском стратегии сбрасывает кэш DNS: старые «заглушки» провайдера больше не мешают. Потом держит свежие адреса ваших сервисов. Включает в себя «Тёплый DNS».'
@@ -6972,12 +7024,14 @@ function Install-ZapretZip($sync) {
 # ---- 2.0: окно «что нового» при запуске
 # заставка сама показывает окно по завершении сценария (Complete-Splash)
 
-# проверка целостности: антивирусы любят молча удалять WinDivert и winws.exe
+# проверка целостности: антивирусы любят молча удалять WinDivert и движок zapret
 $script:Integrity = 'не проверялось'
 try {
     $base = $PSScriptRoot; if (-not $base) { $base = Split-Path -Parent $MyInvocation.MyCommand.Path }
-    $need = @('bin\winws.exe', 'bin\WinDivert.dll', 'bin\WinDivert64.sys')
+    $need = @('bin\WinDivert.dll', 'bin\WinDivert64.sys')
     $miss = @($need | Where-Object { -not (Test-Path -LiteralPath (Join-Path $base $_)) })
+    $exeOk = (Test-Path -LiteralPath (Join-Path $base 'bin\winws2.exe')) -or (Test-Path -LiteralPath (Join-Path $base 'bin\winws.exe'))
+    if (-not $exeOk) { $miss += 'bin\winws2.exe (движок zapret)' }
     $bats = @(Get-ChildItem -LiteralPath (Join-Path $base 'strategies') -Filter 'general*.bat' -File -ErrorAction SilentlyContinue)
     if ($bats.Count -eq 0) { $bats = @(Get-ChildItem -LiteralPath $base -Filter 'general*.bat' -File -ErrorAction SilentlyContinue) }
     if ($bats.Count -eq 0) { $miss += 'strategies\general*.bat (стратегии)' }
@@ -6991,7 +7045,7 @@ try {
 
 function Copy-DevReport {
     $sb = New-Object Text.StringBuilder
-    [void]$sb.AppendLine('Zapret Studio 1.1.0 (сборка 16) — отчёт для разработчика')
+    [void]$sb.AppendLine('Zapret Studio 2.7.1 — отчёт для разработчика')
     [void]$sb.AppendLine('Дата: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
     try { $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop; [void]$sb.AppendLine('Windows: ' + $os.Caption + ' ' + $os.Version + ' (' + $os.OSArchitecture + ')') } catch { [void]$sb.AppendLine('Windows: ' + [Environment]::OSVersion.VersionString) }
     [void]$sb.AppendLine('PowerShell: ' + [string]$PSVersionTable.PSVersion)
@@ -7020,7 +7074,7 @@ try {
 } catch { }
 Apply-Simple
 try { Update-GameMode -Force } catch { }
-$pr = [Diagnostics.Process]::GetProcessesByName('winws')
+$pr = Get-WinwsProcs
 if ($pr.Count -gt 0) { $script:Running = $true; $script:StartedAt = Get-Date; Log 'Обнаружен запущенный winws' }
 foreach ($x in $pr) { $x.Dispose() }
 if ($script:LastSlogan) { $SloganText.Text = $script:LastSlogan } else { $SloganText.Text = (Get-Slogan) }
@@ -8379,7 +8433,7 @@ function Show-WhatNew {
         $a = New-Object Windows.Media.Animation.DoubleAnimation(0, 1, [TimeSpan]::FromMilliseconds(260))
         $script:WhatPanelEl.BeginAnimation([Windows.UIElement]::OpacityProperty, $a)
     }
-    try { Log 'Показано окно с преимуществами 2.7' } catch { }
+    try { Log 'Показано окно с преимуществами 2.7.1' } catch { }
 }
 
 function Close-WhatNew {
@@ -8510,7 +8564,7 @@ function Start-SelfUpdate {
         if (-not (Test-Path -LiteralPath (Join-Path $root 'core\ZapretStudio.ps1'))) { throw 'в архиве нет core\ZapretStudio.ps1' }
         $appRoot = Split-Path -Parent $script:AppDir
         # перезапуск тем файлом, который реально лежит на диске
-        $relaunch = Join-Path $appRoot 'Zapret Studio 2.7.exe'
+        $relaunch = Join-Path $appRoot 'Zapret Studio 2.7.1.exe'
         if (-not (Test-Path -LiteralPath $relaunch)) { $relaunch = Join-Path $appRoot 'ZapretStudio.bat' }
         $bat = Join-Path $env:TEMP 'zs-apply-update.bat'
         $lines = @(

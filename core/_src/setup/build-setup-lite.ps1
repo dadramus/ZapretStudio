@@ -1,4 +1,4 @@
-﻿# Сборка установщика LITE. Результат — «ZapretStudio2.7 LITE.exe» на рабочем столе.
+﻿# Сборка установщика LITE. Результат — «ZapretStudio2.7.1 LITE.exe» на рабочем столе.
 # В архив идёт только оболочка: движок и стратегии установщик берёт из папки пользователя.
 $ErrorActionPreference = 'Stop'
 
@@ -6,7 +6,7 @@ $here = $PSScriptRoot
 $src  = Split-Path -Parent $here
 $proj = Split-Path -Parent (Split-Path -Parent $src)
 $ico  = Join-Path $src 'launcher\app.ico'
-$exe  = Join-Path $proj 'Zapret Studio 2.7.exe'
+$exe  = Join-Path $proj 'Zapret Studio 2.7.1.exe'
 $core = Join-Path $proj 'core'
 
 $env:PATH = 'C:\Program Files\Rust stable GNU 1.100\bin;C:\Users\assad\tools\mingw64\bin;' + $env:PATH
@@ -21,8 +21,8 @@ $rcLines = @(
     '1 ICON "' + $icoRc + '"'
     ''
     '1 VERSIONINFO'
-    'FILEVERSION 2,7,0,0'
-    'PRODUCTVERSION 2,7,0,0'
+    'FILEVERSION 2,7,1,0'
+    'PRODUCTVERSION 2,7,1,0'
     'FILEFLAGSMASK 0x3fL'
     'FILEFLAGS 0x0L'
     'FILEOS 0x40004L'
@@ -34,13 +34,13 @@ $rcLines = @(
     '        BLOCK "040904b0"'
     '        BEGIN'
     '            VALUE "CompanyName", "dadramus"'
-    '            VALUE "FileDescription", "Zapret Studio 2.7 LITE setup"'
-    '            VALUE "FileVersion", "2.7.0.0"'
+    '            VALUE "FileDescription", "Zapret Studio 2.7.1 LITE setup"'
+    '            VALUE "FileVersion", "2.7.1.0"'
     '            VALUE "InternalName", "ZapretStudioSetupLite"'
     '            VALUE "LegalCopyright", "(c) 2026 dadramus"'
-    '            VALUE "OriginalFilename", "ZapretStudio2.7 LITE.exe"'
+    '            VALUE "OriginalFilename", "ZapretStudio2.7.1 LITE.exe"'
     '            VALUE "ProductName", "Zapret Studio LITE"'
-    '            VALUE "ProductVersion", "2.7"'
+    '            VALUE "ProductVersion", "2.7.1"'
     '        END'
     '    END'
     '    BLOCK "VarFileInfo"'
@@ -71,7 +71,7 @@ try {
     Copy-Item -LiteralPath $core -Destination $stage -Recurse -Force
 
     # оболочка без движка, списков и стратегий
-    foreach ($drop in @('_src', 'bin', 'lists', 'strategies')) {
+    foreach ($drop in @('_src', 'bin', 'lists', 'strategies', 'lua')) {
         $p = Join-Path $stage ('core\' + $drop)
         Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue
     }
@@ -89,7 +89,7 @@ try {
 }
 
 Write-Host '[3/4] склейка'
-$out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ZapretStudio2.7 LITE.exe'
+$out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ZapretStudio2.7.1 LITE.exe'
 $stubBytes = [IO.File]::ReadAllBytes($stub)
 $zipBytes  = [IO.File]::ReadAllBytes($zip)
 

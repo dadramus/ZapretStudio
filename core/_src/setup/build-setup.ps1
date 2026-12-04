@@ -1,11 +1,11 @@
-﻿# Сборка установщика. Результат — «Zapret Studio 2.7 Setup.exe» на рабочем столе.
+﻿# Сборка установщика. Результат — «Zapret Studio 2.7.1 Setup.exe» на рабочем столе.
 $ErrorActionPreference = 'Stop'
 
 $here = $PSScriptRoot
 $src  = Split-Path -Parent $here      # core\_src
 $proj = Split-Path -Parent (Split-Path -Parent $src)   # корень сборки
 $ico  = Join-Path $src 'launcher\app.ico'
-$exe  = Join-Path $proj 'Zapret Studio 2.7.exe'
+$exe  = Join-Path $proj 'Zapret Studio 2.7.1.exe'
 $core = Join-Path $proj 'core'
 
 $env:PATH = 'C:\Program Files\Rust stable GNU 1.100\bin;C:\Users\assad\tools\mingw64\bin;' + $env:PATH
@@ -21,8 +21,8 @@ $rcLines = @(
     '1 ICON "' + $icoRc + '"'
     ''
     '1 VERSIONINFO'
-    'FILEVERSION 2,7,0,0'
-    'PRODUCTVERSION 2,7,0,0'
+    'FILEVERSION 2,7,1,0'
+    'PRODUCTVERSION 2,7,1,0'
     'FILEFLAGSMASK 0x3fL'
     'FILEFLAGS 0x0L'
     'FILEOS 0x40004L'
@@ -35,12 +35,12 @@ $rcLines = @(
     '        BEGIN'
     '            VALUE "CompanyName", "dadramus"'
     '            VALUE "FileDescription", "Zapret Studio setup"'
-    '            VALUE "FileVersion", "2.7.0.0"'
+    '            VALUE "FileVersion", "2.7.1.0"'
     '            VALUE "InternalName", "ZapretStudioSetup"'
     '            VALUE "LegalCopyright", "(c) 2026 dadramus"'
-    '            VALUE "OriginalFilename", "Zapret Studio 2.7 Setup.exe"'
+    '            VALUE "OriginalFilename", "Zapret Studio 2.7.1 Setup.exe"'
     '            VALUE "ProductName", "Zapret Studio"'
-    '            VALUE "ProductVersion", "2.7"'
+    '            VALUE "ProductVersion", "2.7.1"'
     '        END'
     '    END'
     '    BLOCK "VarFileInfo"'
@@ -85,7 +85,7 @@ try {
 }
 
 Write-Host '[3/4] склейка'
-$out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Zapret Studio 2.7 Setup.exe'
+$out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Zapret Studio 2.7.1 Setup.exe'
 $stubBytes = [IO.File]::ReadAllBytes($stub)
 $zipBytes  = [IO.File]::ReadAllBytes($zip)
 

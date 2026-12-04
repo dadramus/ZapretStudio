@@ -11,9 +11,9 @@ param(
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$ExeName = 'Zapret Studio 2.7.exe'
-$VerName = 'Zapret Studio 2.7'
-$VerNum = '2.7'
+$ExeName = 'Zapret Studio 2.7.1.exe'
+$VerName = 'Zapret Studio 2.7.1'
+$VerNum = '2.7.1'
 
 # ------------------------------------------------------------------ распаковка
 function Open-Pack {
@@ -156,7 +156,7 @@ public static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, Int
 $xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Установка Zapret Studio 2.7" Width="780" Height="640"
+        Title="Установка Zapret Studio 2.7.1" Width="780" Height="640"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
         Foreground="#F3F4FA" UseLayoutRounding="True" SnapsToDevicePixels="True">
@@ -313,7 +313,7 @@ $xaml = @'
                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <StackPanel Margin="12,1,0,0" VerticalAlignment="Center">
-            <TextBlock Text="Zapret Studio 2.7" FontSize="14" FontWeight="Bold"/>
+            <TextBlock Text="Zapret Studio 2.7.1" FontSize="14" FontWeight="Bold"/>
             <TextBlock Text="установка" FontSize="11" Foreground="#9AA0B4"/>
           </StackPanel>
         </StackPanel>

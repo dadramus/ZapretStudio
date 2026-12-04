@@ -7,15 +7,15 @@ param(
     [switch]$Silent
 )
 
-# Окно установки Zapret Studio 2.7 LITE: только оболочка.
+# Окно установки Zapret Studio 2.7.1 LITE: только оболочка.
 # Движок, списки и стратегии берутся из уже установленной папки zapret.
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$ExeName = 'Zapret Studio 2.7.exe'
-$VerName = 'Zapret Studio 2.7 LITE'
-$VerNum = '2.7'
+$ExeName = 'Zapret Studio 2.7.1.exe'
+$VerName = 'Zapret Studio 2.7.1 LITE'
+$VerNum = '2.7.1'
 
 # ------------------------------------------------------------------ архив
 function Open-Pack {
@@ -81,8 +81,11 @@ function Resolve-Source([string]$Path) {
 
     foreach ($base in @($root, (Join-Path $root 'core'))) {
         if (-not (Test-Path -LiteralPath $base)) { continue }
-        if (-not $bin -and (Test-Path -LiteralPath (Join-Path $base 'bin\winws.exe'))) {
-            $bin = Join-Path $base 'bin'
+        if (-not $bin) {
+            $b = Join-Path $base 'bin'
+            if ((Test-Path -LiteralPath (Join-Path $b 'winws2.exe')) -or (Test-Path -LiteralPath (Join-Path $b 'winws.exe'))) {
+                $bin = $b
+            }
         }
         if (-not $lists -and (Test-Path -LiteralPath (Join-Path $base 'lists'))) {
             $lists = Join-Path $base 'lists'
@@ -103,7 +106,7 @@ function Resolve-Source([string]$Path) {
     }
 
     $miss = New-Object System.Collections.ArrayList
-    if (-not $bin) { [void]$miss.Add('bin\winws.exe') }
+    if (-not $bin) { [void]$miss.Add('bin\winws2.exe') }
     if (-not $strat) { [void]$miss.Add('стратегии general*.bat') }
 
     return @{
@@ -145,6 +148,12 @@ function Bring-Source {
 
     Copy-Into -From $Map.Bin -To (Join-Path $core 'bin')
     if ($Map.Lists) { Copy-Into -From $Map.Lists -To (Join-Path $core 'lists') }
+    # с zapret 2.0 стратегии тянут Lua-скрипты из папки lua рядом с bin
+    foreach ($base in @($Map.Strat, $Map.Root)) {
+        if (-not $base) { continue }
+        $lua = Join-Path $base 'lua'
+        if (Test-Path -LiteralPath $lua) { Copy-Into -From $lua -To (Join-Path $core 'lua'); break }
+    }
 
     # пути внутри .bat считаются от самой стратегии: у сборок Studio они смотрят
     # на уровень выше (%~dp0..\bin), у оригинального zapret — рядом (%~dp0bin).
@@ -241,7 +250,7 @@ public static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, Int
 $xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Установка Zapret Studio 2.7 LITE" Width="780" Height="726"
+        Title="Установка Zapret Studio 2.7.1 LITE" Width="780" Height="726"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
         Foreground="#F3F4FA" UseLayoutRounding="True" SnapsToDevicePixels="True">
@@ -399,7 +408,7 @@ $xaml = @'
           </Border>
           <StackPanel Margin="12,1,0,0" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal">
-              <TextBlock Text="Zapret Studio 2.7" FontSize="14" FontWeight="Bold"/>
+              <TextBlock Text="Zapret Studio 2.7.1" FontSize="14" FontWeight="Bold"/>
               <Border CornerRadius="5" Background="#7C5CFF" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="LITE" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/>
               </Border>
