@@ -1,10 +1,10 @@
-﻿﻿﻿﻿# =====================================================================
+﻿# =====================================================================
 #  Zapret Studio  |  (c) 2026 dadramus. Все права защищены. All rights reserved.
 #  Официальный владелец и правообладатель: dadramus. Помощник в разработке: KolRau.
-#  Лицензия: открытая лицензия (ст. 1286.1 ГК РФ), см. LICENSE.txt и кнопку «О создателях».
+#  Лицензия: открытая лицензия (ст. 1286.1 ГК РФ), см. legal\LICENSE.txt и кнопку «О создателях».
 # ---------------------------------------------------------------------
 #  Zapret Studio - красивый лаунчер стратегий для zapret-discord-youtube
-#  Запуск: двойной щелчок по ZapretStudio.bat в корне. Программа, стратегии и движок — в папке core
+#  Запуск: двойной щелчок по «Zapret Studio 2.7.exe» в корне. Программа, стратегии и движок — в папке core
 #  >>> ZAPRET STUDIO 2.0, сборка 18: только чистая утилита и голые стратегии zapret. Добавлен WARP (режимы WARP / WARP+DoH / только DoH, протокол авто/MASQUE/WireGuard, живой статус, туториал) и окно «что нового». Убраны: Warframe, генокод, авторские стратегии, Telegram-прокси. Подсказки у недоступных настроек переписаны простым языком. <<<
 # =====================================================================
 $ErrorActionPreference = 'Stop'
@@ -188,7 +188,7 @@ $script:SpCode = {
             </Grid>
           </Border>
         </StackPanel>
-        <TextBlock Text="Zapret Studio 2.6  ·  dadramus  ©  2026  ·  щелчок — пропустить" FontSize="10" Foreground="#5E6380" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
+        <TextBlock Text="Zapret Studio 2.7  ·  dadramus  ©  2026  ·  щелчок — пропустить" FontSize="10" Foreground="#5E6380" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
       </Grid>
     </Border>
   </Grid>
@@ -1021,7 +1021,7 @@ function Complete-Splash {
     } catch { try { $Win.Opacity = 1 } catch { } }
     Raise-Main
     if ($Cfg.Onboarded -and $Cfg.LicenseAccepted) {
-        if ([int]$Cfg.WhatSeen -lt 17) { try { Show-WhatNew } catch { } }
+        if ([int]$Cfg.WhatSeen -lt 18) { try { Show-WhatNew } catch { } }
     }
 }
 
@@ -1167,7 +1167,7 @@ function Start-SplashZS([string]$acc, [switch]$Preview) {
   <Grid>
     <Border CornerRadius="30" Background="#0C0C12" BorderBrush="#1FFFFFFF" BorderThickness="1"/>
     <Border x:Name="VerPill" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,22,0,0" CornerRadius="8" Padding="10,3" Background="#12FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1">
-      <TextBlock Text="v2.6" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Foreground="#FBBF24"/>
+      <TextBlock Text="v2.7" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Foreground="#FBBF24"/>
     </Border>
 
     <TextBlock x:Name="Boot" Text="Загружаю…" Visibility="Collapsed" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" Foreground="#6E6E7E" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -1687,7 +1687,7 @@ function Hex($c) { '#{0:X2}{1:X2}{2:X2}' -f $c.R, $c.G, $c.B }
 function GStop($c, [double]$o) { $g = New-Object System.Windows.Media.GradientStop; $g.Color = $c; $g.Offset = $o; $g }
 $Xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Zapret Studio 2.6" Width="1000" Height="690" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Title="Zapret Studio 2.7" Width="1000" Height="690" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="CanResize" MinWidth="900" MinHeight="620" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
         Foreground="{DynamicResource TextBrush}" UseLayoutRounding="True" SnapsToDevicePixels="True">
 <Window.Resources>
@@ -1962,7 +1962,7 @@ $Xaml = @'
         <TextBlock Text="Zapret Studio" FontWeight="Bold" FontSize="15" Margin="12,0,0,0" VerticalAlignment="Center"/>
         <Button x:Name="BtnAbout" Style="{StaticResource LinkBtn}" FontSize="12" Content="О создателях" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="Автор, авторские права и лицензия"/>
         <Button x:Name="BtnGit" Style="{StaticResource LinkBtn}" FontSize="12" Content="Мы на GitHub ↗" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="github.com/dadramus/ZapretStudio — исходники, обновления, идеи и баг-репорты"/>
-        <Border x:Name="VerPill" CornerRadius="7" Background="#18FFFFFF" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" Padding="7,1" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="Zapret Studio 2.6"><TextBlock Text="v2.6" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SubBrush}"/></Border>
+        <Border x:Name="VerPill" CornerRadius="7" Background="#18FFFFFF" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" Padding="7,1" Margin="10,1,0,0" VerticalAlignment="Center" ToolTip="Zapret Studio 2.7"><TextBlock Text="v2.7" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SubBrush}"/></Border>
       </StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center">
         <Button x:Name="BtnPin" Style="{StaticResource TitleBtn}" Content="&#xE718;" ToolTip="Поверх всех окон"/>
@@ -2440,7 +2440,7 @@ $Xaml = @'
               <Grid.RenderTransform><TranslateTransform x:Name="OnbSlide"/></Grid.RenderTransform>
               <StackPanel x:Name="OnbStep1">
                 <TextBlock Text="Добро пожаловать в Zapret Studio" FontSize="22" FontWeight="Bold" TextWrapping="Wrap"/>
-                <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" Foreground="{DynamicResource SubBrush}" Text="Перед началом прочитайте коротко условия использования. Полный текст: «О создателях» и файл LICENSE.txt."/>
+                <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" Foreground="{DynamicResource SubBrush}" Text="Перед началом прочитайте коротко условия использования. Полный текст: «О создателях» и файл legal\LICENSE.txt."/>
                 <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="14" Padding="16,12">
                   <ScrollViewer MaxHeight="230" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="OnbLic" Margin="0,0,8,0"/>
@@ -2533,7 +2533,7 @@ $Xaml = @'
                 <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{DynamicResource OnAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Border>
               <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="Zapret Studio 2.6" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
+                <TextBlock Text="Zapret Studio 2.7" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
                 <TextBlock Text="чем отличается от оригинального zapret" FontSize="11" Foreground="{DynamicResource SubBrush}"/>
               </StackPanel>
             </StackPanel>
@@ -2626,7 +2626,7 @@ $Xaml = @'
                 <Border CornerRadius="14" BorderThickness="1" BorderBrush="{DynamicResource StrokeBrush}" Background="{DynamicResource PanelBrush}" Padding="16,14" Margin="0,0,0,10">
                   <StackPanel>
                     <TextBlock Text="Zapret Studio" FontSize="20" FontWeight="Bold"/>
-                    <TextBlock Text="Zapret Studio 2.6" FontSize="11" FontWeight="Bold" Foreground="#F59E0B" Margin="0,2,0,12"/>
+                    <TextBlock Text="Zapret Studio 2.7" FontSize="11" FontWeight="Bold" Foreground="#F59E0B" Margin="0,2,0,12"/>
                     <UniformGrid Columns="2">
                     <Border x:Name="BadgeDad" CornerRadius="12" BorderThickness="2" BorderBrush="{DynamicResource AccentBrush}" Padding="12,10" Margin="0,0,6,0" Cursor="Hand" Background="#14FFFFFF" RenderTransformOrigin="0.5,0.5" ToolTip="Нажмите — открыть Discord">
                         <Border.RenderTransform><TransformGroup><ScaleTransform/><TranslateTransform/></TransformGroup></Border.RenderTransform>
@@ -2696,16 +2696,16 @@ $Xaml = @'
                   </StackPanel>
                 </Border>
                 <TextBlock Text="1. ПРАВООБЛАДАТЕЛЬ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,12,0,6"/>
-                <TextBlock Text="1.1. Zapret Studio — программа для ЭВМ, охраняемая как литературное произведение (ст. 1259, 1261 ГК РФ). В неё входят исходный код ZapretStudio.ps1, ZapretStudio.bat и ZapretStudio.vbs, интерфейс и его оформление, тексты (инструкция, README, это окно), значок и название «Zapret Studio»." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                <TextBlock Text="1.2. Автор и обладатель исключительного права (ст. 1228, 1229, 1270 ГК РФ) — dadramus. Пока не доказано иное, автором считается лицо, указанное на экземпляре произведения (ст. 1257 ГК РФ): в этом окне, в шапке кода и в LICENSE.txt. Права охраняются также Бернской конвенцией об охране литературных и художественных произведений." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <TextBlock Text="1.1. Zapret Studio — программа для ЭВМ, охраняемая как литературное произведение (ст. 1259, 1261 ГК РФ). В неё входят исходный код ZapretStudio.ps1, запускатор «Zapret Studio 2.7.exe» и программа удаления, интерфейс и его оформление, тексты (инструкция, README, это окно), значок и название «Zapret Studio»." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <TextBlock Text="1.2. Автор и обладатель исключительного права (ст. 1228, 1229, 1270 ГК РФ) — dadramus. Пока не доказано иное, автором считается лицо, указанное на экземпляре произведения (ст. 1257 ГК РФ): в этом окне, в шапке кода и в legal\LICENSE.txt. Права охраняются также Бернской конвенцией об охране литературных и художественных произведений." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="1.3. KolRau — помощник в разработке. Исключительное право на программу принадлежит dadramus. Имя KolRau указывается вместе с именем автора при любом распространении программы." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="1.4. Связь с авторами — Discord: dadramus (@_a1ta1r_), KolRau (@kolrau_89316). Нажатие на карточку автора копирует ник и открывает Discord. Иных официальных каналов и «представителей» у проекта нет." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="1.5. Данные. Настройки хранятся только на вашем компьютере (%APPDATA%\ZapretStudio\zapret-studio.json и резервная копия .bak). Программа не собирает и никуда не отправляет персональные данные; проверка связи лишь открывает адреса выбранных вами сервисов." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="2. ЛИЦЕНЗИЯ ДЛЯ ПОЛЬЗОВАТЕЛЯ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,12,0,6"/>
                 <TextBlock Text="2.1. Эти условия — открытая лицензия (ст. 1286.1 ГК РФ). Начиная использовать программу, вы принимаете их." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                <TextBlock Text="2.2. Правообладатель безвозмездно предоставляет простую (неисключительную) лицензию на территории всех стран на весь срок действия исключительного права. Она позволяет устанавливать и запускать программу на любом числе своих устройств, а также бесплатно передавать другим людям неизменённую копию вместе с LICENSE.txt и сведениями об авторстве." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <TextBlock Text="2.2. Правообладатель безвозмездно предоставляет простую (неисключительную) лицензию на территории всех стран на весь срок действия исключительного права. Она позволяет устанавливать и запускать программу на любом числе своих устройств, а также бесплатно передавать другим людям неизменённую копию вместе с legal\LICENSE.txt и сведениями об авторстве." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="2.3. Изменять программу для себя, без распространения, можно (ст. 1280 ГК РФ)." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                <TextBlock Text="2.4. Без письменного согласия правообладателя запрещено: выдавать программу или её части за свои; удалять или менять сведения об авторстве, LICENSE.txt и это окно; продавать программу, сдавать её в аренду или использовать в коммерческих целях; распространять изменённые версии под названием Zapret Studio или от имени автора; включать код программы в другие продукты." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <TextBlock Text="2.4. Без письменного согласия правообладателя запрещено: выдавать программу или её части за свои; удалять или менять сведения об авторстве, legal\LICENSE.txt и это окно; продавать программу, сдавать её в аренду или использовать в коммерческих целях; распространять изменённые версии под названием Zapret Studio или от имени автора; включать код программы в другие продукты." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="2.5. При нарушении условий лицензия прекращается. Правообладатель вправе требовать прекращения нарушения и выплаты компенсации (ст. 1252, 1301 ГК РФ)." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="3. СТОРОННИЕ КОМПОНЕНТЫ И ИХ ЛИЦЕНЗИИ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,12,0,6"/>
                 <TextBlock Text="3.1. Zapret Studio — графическая оболочка. Права dadramus на сторонние компоненты не распространяются. Раздел 2 на них не действует: они распространяются без изменений по лицензиям своих авторов:" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
@@ -2724,7 +2724,7 @@ $Xaml = @'
                 <TextBlock Text="6.1. Программа распространяется бесплатно, «как есть», без гарантий работоспособности и пригодности для конкретной цели. В пределах, допустимых законом, правообладатель и помощник в разработке не отвечают за прямой или косвенный ущерб от её использования." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="6.2. Пользователь сам отвечает за соблюдение законодательства своей страны и правил сервисов, которыми пользуется." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="7. ПРИМЕНИМОЕ ПРАВО И КОНТАКТ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,12,0,6"/>
-                <TextBlock Text="7.1. К этим условиям применяется право Российской Федерации. Вопросы, сообщения об ошибках и запросы на разрешение направляйте через страницу проекта на GitHub. Полный текст условий находится в файле LICENSE.txt." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <TextBlock Text="7.1. К этим условиям применяется право Российской Федерации. Вопросы, сообщения об ошибках и запросы на разрешение направляйте через страницу проекта на GitHub. Полный текст условий находится в файле legal\LICENSE.txt." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="8. ПРАВОВЫЕ ОСНОВАНИЯ" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,12,0,6"/>
                 <TextBlock Text="8.1. Программа предназначена для стабильного доступа к законной, общедоступной информации и сервисам (ст. 29 ч. 4 Конституции РФ — право свободно искать и получать информацию любым законным способом). Она не предназначена для доступа к информации, распространение которой запрещено, и не должна для этого использоваться." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                 <TextBlock Text="8.2. Авторские права и лицензия — часть четвёртая ГК РФ (ст. 1259, 1270, 1280, 1286, 1286.1, 1301). Работа с данными — 152-ФЗ (персональные данные не собираются)." FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
@@ -3163,6 +3163,11 @@ function Ensure-IconFile {
 }
 
 function Get-LaunchCmd {
+    # запускатор рядом с core: сам поднимает права, консоли не видно
+    $exe = Join-Path (Split-Path -Parent $script:AppDir) 'Zapret Studio 2.7.exe'
+    if (Test-Path -LiteralPath $exe) {
+        return @{ File = $exe; Args = ''; Short = 'Zapret Studio 2.7.exe' }
+    }
     $vbs = Join-Path $script:AppDir 'ZapretStudio.vbs'
     if (Test-Path -LiteralPath $vbs) {
         return @{ File = (Join-Path $env:WINDIR 'System32\wscript.exe'); Args = ('//nologo "' + $vbs + '"'); Short = 'wscript.exe' }
@@ -4924,8 +4929,11 @@ function Set-WinStart([bool]$on) {
     try {
         if ($on) {
             $lc = Get-LaunchCmd
-            $tr = $lc.Short + ' ' + $lc.Args.Replace('"', '\"')
-            $a = "/Create /TN ZapretStudio /TR `"$tr`" /SC ONLOGON /RL HIGHEST /F"
+            # путь может содержать пробелы, поэтому он идёт в кавычках,
+            # а внешние кавычки schtasks получает уже экранированными
+            $tr = $lc.File
+            if ($lc.Args) { $tr = $tr + ' ' + $lc.Args.Replace('"', '\"') }
+            $a = '/Create /TN ZapretStudio /TR "\"' + $tr + '\"" /SC ONLOGON /RL HIGHEST /F'
         } else { $a = '/Delete /TN ZapretStudio /F' }
         $pr = Start-Process schtasks.exe -ArgumentList $a -WindowStyle Hidden -Wait -PassThru
         if ($pr.ExitCode -ne 0) { Log 'Не удалось изменить автозапуск Windows' } else { Log ('Автозапуск с Windows: ' + $(if ($on) { 'включён' } else { 'выключен' })) }
@@ -5573,7 +5581,7 @@ function Build-Help {
             @('📖', 'Подробнее в карточках', 'Коротко — сразу, подробно — по щелчку.', '• В настройках у каждой карточки видна только короткая подпись.¶• Ссылка «Подробнее ▾» раскрывает полное описание прямо в карточке, «Свернуть ▴» прячет обратно. Тумблер при этом не переключается.¶• Поиск по настройкам ищет и по этим описаниям.'),
             @('📋', 'Отчёт для разработчика', 'Ссылка «Отчёт» внизу окна.', '• Копирует в буфер: версию программы, версию Windows, состояние обхода, стратегию, проверку файлов и последние 150 строк журнала.¶• Имя пользователя Windows заменяется на «<пользователь>». Ничего никуда не отправляется — вы сами вставляете текст (Ctrl+V) в Discord или в issue на GitHub.¶• При каждом запуске программа сама проверяет, на месте ли winws.exe, WinDivert и стратегии. Если антивирус что-то удалил, в журнале будет красная строка с подсказкой.'),
             @('🔣', 'Значки в журнале', 'Тема записи видна сразу, двойной клик — копия.', '• 🚀 запуск и стратегии, ⏹ остановка, 🔍 подбор, 📶 пинг и скорость, 📡 слежение и сбои, 🌐 DNS, 🧱 QUIC, 🐌 душилка РКН, 📁 файлы, ⚙️ настройки.¶• Цветной кружок слева по-прежнему показывает важность: ✓ успех, ! предупреждение, ✕ ошибка.¶• Двойной клик по строке копирует её вместе со временем — удобно скинуть одну ошибку.'),
-            @('✅', 'Версия 2.6 и правила', 'Бесплатная сборка: что можно, а что нельзя.', '• Zapret Studio 2.6 — публичный релиз. Программа бесплатная, телеметрии нет, всё работает на вашем компьютере.¶• Нельзя продавать, сдавать в аренду и встраивать в платные продукты.¶• Передавать можно: архив целиком, без изменений, со всеми файлами лицензий.¶• Изменённые сборки не должны называться Zapret Studio.¶• Полные условия — в окне «О создателях» и в файле LICENSE.txt.'),
+            @('✅', 'Версия 2.7 и правила', 'Бесплатная сборка: что можно, а что нельзя.', '• Zapret Studio 2.7 — публичный релиз. Программа бесплатная, телеметрии нет, всё работает на вашем компьютере.¶• Нельзя продавать, сдавать в аренду и встраивать в платные продукты.¶• Передавать можно: архив целиком, без изменений, со всеми файлами лицензий.¶• Изменённые сборки не должны называться Zapret Studio.¶• Полные условия — в окне «О создателях» и в файле legal\LICENSE.txt.'),
             @('📶', 'Строка пинга', 'Одна строка: цветной пинг каждого сервиса и мини-график.', '• Зелёный — до 90 мс, жёлтый — до 160 мс, красный — медленно или нет ответа.¶• Справа столбики последних 14 проверок: ровные — связь стабильна, скачут — интернет плавает.¶• Интервал проверки — Настройки → Связь и пинг.'),
             @('📊', 'Итог сессии', 'При остановке обхода в журнале появляется короткая сводка.', '• Сколько работал обход, средний и лучший пинг, сколько раз менялась стратегия.¶• Удобно сравнивать стратегии и прикладывать к баг-репорту.'),
             @('🛡️', 'VPN рядом с обходом', 'Если включён VPN, программа предупредит в журнале.', '• WireGuard, OpenVPN, Amnezia, Outline, WARP, Hiddify и другие могут перехватывать трафик до обхода.¶• Если сайты не открываются — оставьте что-то одно: VPN или Zapret Studio.¶• Предупреждение пишется один раз за запуск программы.'),
@@ -5603,7 +5611,7 @@ function Build-Help {
         ) },
         @{ H = 'О программе'; I = '📜'; L = @(
             @('👥', 'Создатели', 'dadramus — владелец, KolRau — помощник в разработке.', '• Официальный владелец и правообладатель Zapret Studio — dadramus.¶• Помощник в разработке — KolRau.¶• Кнопка «О создателях» вверху окна: карточки авторов, Discord, лицензии.¶• Кнопка «Мы на GitHub» открывает страницу проекта.'),
-            @('⚖️', 'Лицензия', 'Условия использования и лицензии сторонних компонентов.', '• Полный текст: «О создателях» и файл LICENSE.txt.¶• zapret и стратегии zapret-discord-youtube — © их авторов, лицензия MIT.¶• Программа не собирает и никуда не отправляет ваши данные.')
+            @('⚖️', 'Лицензия', 'Условия использования и лицензии сторонних компонентов.', '• Полный текст: «О создателях» и файл legal\LICENSE.txt.¶• zapret и стратегии zapret-discord-youtube — © их авторов, лицензия MIT.¶• Программа не собирает и никуда не отправляет ваши данные.')
         ) }
     )
     $HelpHost.Children.Clear()
@@ -6391,7 +6399,7 @@ function Onb-Fill {
         @('Как есть', 'Программа предоставляется «как есть», без гарантий. Авторы не отвечают за возможные сбои сети, потерю данных или последствия использования.'),
         @('Ответственность', 'Вы сами отвечаете за соблюдение законодательства своей страны и правил сервисов, которыми пользуетесь.'),
         @('Данные', 'Программа не собирает и никуда не отправляет ваши данные. Настройки хранятся только у вас: %APPDATA%\ZapretStudio.'),
-        @('Распространение', 'Можно делиться программой бесплатно, сохраняя указание авторов и файл LICENSE.txt. Продавать или выдавать за свою работу нельзя. Проект: github.com/dadramus/ZapretStudio')
+        @('Распространение', 'Можно делиться программой бесплатно, сохраняя указание авторов и файл legal\LICENSE.txt. Продавать или выдавать за свою работу нельзя. Проект: github.com/dadramus/ZapretStudio')
     )
     foreach ($l in $lic) {
         $h = New-Object System.Windows.Controls.TextBlock; $h.Text = $l[0]; $h.FontWeight = 'Bold'; $h.Margin = New-Object System.Windows.Thickness 0, 4, 0, 2
@@ -8360,6 +8368,7 @@ function Show-WhatNew {
         Add-WhatItem 0xE7BA 'Слежение и автопочинка' 'Связь упала, сменилась сеть, компьютер проснулся — обход перезапустится сам и перейдёт на другую стратегию. В оригинале это делается руками.' '#22C55E'
         Add-WhatItem 0xE8AB 'Понятные названия' 'Классика, Резерв, Умный TLS, Лайт — вместо general (FAKE TLS AUTO ALT2). Номер ALT сохранён, чтобы советы из интернета оставались понятными.' '#7C5CFF'
         Add-WhatItem 0xE774 'WARP одной кнопкой' 'Если обход не справляется — встроенный клиент Cloudflare одной кнопкой. Подключение проверяется реальным запросом, внешний IP можно удерживать.' '#3B82F6'
+        Add-WhatItem 0xE753 'WARP там, где его режут' 'Провайдеры и модемы всё чаще молча выбрасывают UDP на 443. Теперь программа сама перебирает порт 500 и другой SNI — и подключается там, где раньше была ошибка «Cloudflare не ответил».' '#38BDF8'
         Add-WhatItem 0xE713 'Настройки без догадок' 'Если настройка недоступна, под ней написано простыми словами, что именно её выключает и куда нажать. Плюс поиск по всем настройкам.' '#10B981'
         Add-WhatItem 0xE790 'Своё оформление' 'Акцентный цвет, фоны, заставка, масштаб шрифта и режим производительности — всё настраивается и запоминается.' '#E879F9'
     }
@@ -8370,11 +8379,11 @@ function Show-WhatNew {
         $a = New-Object Windows.Media.Animation.DoubleAnimation(0, 1, [TimeSpan]::FromMilliseconds(260))
         $script:WhatPanelEl.BeginAnimation([Windows.UIElement]::OpacityProperty, $a)
     }
-    try { Log 'Показано окно с преимуществами 2.6' } catch { }
+    try { Log 'Показано окно с преимуществами 2.7' } catch { }
 }
 
 function Close-WhatNew {
-    try { if ($script:ChkWhatNeverEl -and $script:ChkWhatNeverEl.IsChecked) { $Cfg.WhatSeen = 17; Request-Save } } catch { }
+    try { if ($script:ChkWhatNeverEl -and $script:ChkWhatNeverEl.IsChecked) { $Cfg.WhatSeen = 18; Request-Save } } catch { }
     try { $script:WhatPanelEl.Visibility = 'Collapsed' } catch { }
     try { $Overlay.Visibility = 'Collapsed' } catch { }
 }
@@ -8500,12 +8509,15 @@ function Start-SelfUpdate {
         }
         if (-not (Test-Path -LiteralPath (Join-Path $root 'core\ZapretStudio.ps1'))) { throw 'в архиве нет core\ZapretStudio.ps1' }
         $appRoot = Split-Path -Parent $script:AppDir
+        # перезапуск тем файлом, который реально лежит на диске
+        $relaunch = Join-Path $appRoot 'Zapret Studio 2.7.exe'
+        if (-not (Test-Path -LiteralPath $relaunch)) { $relaunch = Join-Path $appRoot 'ZapretStudio.bat' }
         $bat = Join-Path $env:TEMP 'zs-apply-update.bat'
         $lines = @(
             '@echo off',
             'timeout /t 3 /nobreak >nul',
             'robocopy "' + $root + '" "' + $appRoot + '" /E /IS /NFL /NDL /NJH /NJS /NP >nul',
-            'start "" "' + (Join-Path $appRoot 'ZapretStudio.bat') + '"',
+            'start "" "' + $relaunch + '"',
             'del "%~f0"'
         )
         # bat читается консолью в OEM-кодировке, иначе кириллица в пути ломается

@@ -23,3 +23,13 @@ core/warp/usque.exe
 core/warp/wintun.dll
 core/warp/config.json
 core/warp/*.log
+
+# чужие компоненты и стратегии: идут в поставке, в репозитории им не место
+core/bin/
+core/lists/
+core/strategies/
+core/*.bat
+
+# сборочный мусор
+core/_src/**/*.o
+core/_src/**/*.exe

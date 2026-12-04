@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="Zapret Studio — обход блокировок" width="100%">
+<img src="docs/banner-v2.7.svg" alt="Zapret Studio — обход блокировок" width="100%">
 
 # Zapret Studio
 
@@ -89,31 +89,44 @@
 > **Нужно:** Windows 10 или 11 и права администратора. Больше ничего.
 
 <p align="center">
-  <img src="docs/install.svg" alt="Установка в три шага: скачать архив, распаковать в C:\Zapret, запустить ZapretStudio.bat" width="100%">
+  <img src="docs/install.svg" alt="Установка в три шага: скачать установщик, установить в C:\Zapret Studio, запустить Zapret Studio 2.7.exe" width="100%">
 </p>
 
 | Шаг | Что сделать |
 |:--:|:--|
-| **1** | **Скачайте архив** со страницы [Releases](../../releases/latest). `ZapretStudio-vX.Y-full.zip` — с движком zapret, ничего докачивать не надо. `ZapretStudio-vX.Y.zip` — только оболочка, если движок уже есть |
-| **2** | **Распакуйте в папку без русских букв** в пути, например `C:\Zapret` — внутри окажутся `ZapretStudio.bat` и папка `core\` |
-| **3** | **Запустите `ZapretStudio.bat`** и нажмите «Да» в запросе администратора — он нужен драйверу WinDivert, без него обход не работает |
+| **1** | **Скачайте установщик** со страницы [Releases](../../releases/latest). `Zapret Studio 2.7 Setup.exe` — полный: оболочка, движок zapret, 22 стратегии и туннель. `ZapretStudio2.7 LITE.exe` — только оболочка, если своя сборка zapret уже стоит |
+| **2** | **Запустите установщик** и выберите папку без русских букв в пути, например `C:\Zapret Studio`. LITE дополнительно спросит, где лежат ваши стратегии, и возьмёт движок оттуда |
+| **3** | **Запустите программу** с ярлыка на рабочем столе и нажмите «Да» в запросе администратора — он нужен драйверу WinDivert, без него обход не работает |
 
-Что где лежит после распаковки:
+Что где лежит после установки:
 
 <p align="center">
-  <img src="docs/folder.svg" alt="Что запускать, а что не трогать: ZapretStudio.bat в корне, всё остальное внутри папки core" width="100%">
+  <img src="docs/folder.svg" alt="Что запускать, а что не трогать: Zapret Studio 2.7.exe в корне, всё остальное внутри папки core" width="100%">
 </p>
 
 > **Первый запуск.** Нажмите «Подбор» — программа проверит стратегии и предложит лучшую. Выберите её и нажмите «Запустить». Дальше окно можно свернуть в трей и забыть.
 
 <details>
-<summary><b>Уже есть своя сборка zapret</b> — что делать</summary>
+<summary><b>Уже есть своя сборка zapret</b> — вариант LITE</summary>
 
 <br>
 
-Распакуйте её в `core\` целиком — `bin\`, `lists\`, `general*.bat`, `service.bat`. Программа найдёт стратегии и в корне `core\`, и в `core\strategies\` — перекладывать руками ничего не нужно.
+Скачайте `ZapretStudio2.7 LITE.exe`. Установщик спросит две вещи: папку, куда ставить, и папку, где лежит ваша сборка zapret. Из второй он возьмёт `bin\`, `lists\` и стратегии `general*.bat`, а движок не тронет — второй раз ничего качаться не будет.
 
-Ничего удалять не надо: положите наши файлы рядом, ваши стратегии появятся в списке автоматически.
+Подойдёт и папка от Flowseal, и папка от Zapret Studio: пути внутри `.bat` установщик учитывает сам и раскладывает файлы так, чтобы они работали.
+
+Ничего удалять не надо: если в папке уже есть `core\`, установщик положит оболочку рядом с вашими стратегиями.
+
+</details>
+
+<details>
+<summary><b>Только движок, без оболочки</b> — вариант «архив»</summary>
+
+<br>
+
+`zapret-original.zip` — оригинальный набор [Flowseal](https://github.com/Flowseal/zapret-discord-youtube): `bin\`, `lists\`, 22 стратегии `general*.bat`, `service.bat` и текст лицензии MIT. Ничего не переименовано и не изменено, запуск — как у автора.
+
+Нужен, если оболочка не нужна, а нужен чистый zapret.
 
 </details>
 
@@ -122,12 +135,12 @@
 
 <br>
 
-При первом запуске появится окно «Нужен движок zapret» с двумя кнопками:
+Так бывает, если в LITE указали папку без движка или антивирус удалил `winws.exe`. При запуске появится окно «Нужен движок zapret» с двумя кнопками:
 
 - **«Найти zapret»** — откроется проводник, выберите папку со скачанным zapret, программа сама перенесёт файлы;
 - **«скачать оригинальный zapret»** — откроет страницу загрузки.
 
-Можно сначала скачать, а потом просто показать папку.
+Можно сначала скачать, а потом просто показать папку. Или запустить полный установщик — он положит движок сам.
 
 </details>
 
@@ -135,11 +148,12 @@
 
 Справедливый вопрос: программа просит права администратора и запускает PowerShell без окна.
 
-- ✅ **Код открыт.** Это обычный текстовый `ZapretStudio.ps1` — откройте в Блокноте и прочитайте.
+- ✅ **Код открыт.** `ZapretStudio.ps1` — обычный текстовый файл, откройте в Блокноте и прочитайте. Запускатор — тонкая обёртка на Rust: он только просит права и открывает этот скрипт, больше ничего не делает.
 - ✅ **Нет телеметрии.** Программа ничего не отправляет автору. Сеть используется только для проверки доступности сайтов, которые **вы** выбрали.
 - ✅ **Права администратора** нужны драйверу WinDivert, его использует сам zapret.
 - ✅ **Автозапуск** создаётся только если вы сами включили переключатель.
-- 🔎 **Проверьте сами:** загрузите архив на [VirusTotal](https://www.virustotal.com/) и сверьте SHA-256 со страницей релиза.
+- ✅ **Удаление штатное.** `core\uninstall.exe` снимает задачи, ярлык, автозапуск и запись в списке программ. Программа видна в «Программах и компонентах».
+- 🔎 **Проверьте сами:** сверьте SHA-256 файла со значением в описании релиза и загрузите его на [VirusTotal](https://www.virustotal.com/).
 
 > ⚠️ **Ложные срабатывания.** Скрытый запуск PowerShell и драйвер перехвата пакетов выглядят для антивирусов подозрительно. Если ругается — сверьте хеш, прочитайте код и решайте сами.
 
@@ -153,11 +167,11 @@
 | [zapret](https://github.com/bol-van/zapret) (`winws`) | bol-van | Движок обхода DPI | MIT |
 | [WinDivert](https://github.com/basil00/WinDivert) | basil00 | Драйвер перехвата пакетов | LGPL v3 / GPL v2 |
 | [Cygwin](https://cygwin.com) (`cygwin1.dll`) | Cygwin | Слой совместимости для `winws` | LGPL v3 |
-| [usque](https://github.com/Diniboy1123/usque) | Diniboy1123 | Клиент MASQUE — **лежит в архиве**, `core\warp\` | MIT |
-| [Wintun](https://www.wintun.net/) | WireGuard project | Драйвер виртуального адаптера — **лежит в архиве** | GPL v2 |
+| [usque](https://github.com/Diniboy1123/usque) | Diniboy1123 | Клиент MASQUE — **идёт в поставке**, `core\warp\` | MIT |
+| [Wintun](https://www.wintun.net/) | WireGuard project | Драйвер виртуального адаптера — **идёт в поставке** | GPL v2 |
 | [Cloudflare WARP](https://1.1.1.1) | Cloudflare, Inc. | Сервис, через который идёт туннель | Собственные условия |
 
-**В репозитории** этих компонентов нет. В **архиве релиза** лежат `core\warp\usque.exe` и `wintun.dll` — без них встроенный туннель не поднять. Сам zapret, стратегии и WinDivert программа не содержит и не изменяет: она запускает ваши `general*.bat` и проверяет результат.
+**В репозитории** этих компонентов нет. В **поставке** лежат `core\warp\usque.exe` и `wintun.dll` — без них встроенный туннель не поднять, а движок zapret с драйвером WinDivert ставится установщиком в `core\bin\`. Программа их не изменяет: она запускает ваши `general*.bat` и проверяет результат.
 
 **Cloudflare.** Cloudflare, Cloudflare WARP и 1.1.1.1 — товарные знаки и продукты Cloudflare, Inc. Встроенный клиент usque — неофициальный, кода Cloudflare в программе нет. Автор Zapret Studio не связан с Cloudflare, не действует от её имени и не получает от неё одобрения.
 
@@ -176,7 +190,7 @@
 <details>
 <summary><b>Windows пишет «Неизвестный издатель»</b> 🚨</summary>
 
-У проекта нет платной цифровой подписи. Сверьте SHA-256 со страницей релиза, проверьте на VirusTotal, прочитайте код — он открыт.
+У проекта нет платной цифровой подписи. Сверьте SHA-256 со значением в описании релиза, проверьте на VirusTotal, прочитайте код — он открыт. Подробнее — на странице [безопасности](core/legal/SECURITY.md).
 </details>
 
 <details>
@@ -197,7 +211,7 @@
 Клиент Cloudflare ставить **не нужно** — туннель уже в папке. При первом включении программа сама регистрирует устройство и поднимает адаптер `ZapretWARP`.
 
 Если подключение не удалось — под статусом будет причина, а созданные маршруты снимутся сами. Чаще всего это права администратора (без них нельзя создать адаптер) или антивирус, который не пускает `core\warp\usque.exe`.
-Если написано **«WARP не установлен»** — значит из папки пропала `core\warp\` (её мог съесть антивирус). Скачайте архив заново.
+Если написано **«WARP не установлен»** — значит из папки пропала `core\warp\` (её мог съесть антивирус). Запустите установщик заново.
 </details>
 
 <details>
@@ -209,7 +223,9 @@
 <details>
 <summary><b>Как удалить?</b> 🧹</summary>
 
-Выключите автозапуск в настройках, нажмите «Выход» и удалите папку программы. Настройки лежат отдельно — в `%APPDATA%\ZapretStudio`.
+Запустите `core\uninstall.exe` — он снимет задачи, ярлык, автозапуск и запись в «Программах и компонентах», а потом спросит, удалять ли настройки из `%APPDATA%\ZapretStudio`. Если хотите сохранить их для будущей установки — отвечайте «Нет».
+
+Вручную: выключите автозапуск в настройках, нажмите «Выход» и удалите папку программы. Настройки лежат отдельно и сами не удалятся.
 </details>
 
 ## 🐛 Нашли ошибку или есть идея?
@@ -240,10 +256,10 @@
 
 **Zapret Studio** is a Windows launcher (PowerShell + WPF) for [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube): one-click launch, automatic strategy finder, connection monitoring, auto-recovery, Cloudflare WARP, tray icon and themes.
 
-- **Two archives:** `-full` bundles the zapret engine inside `core\` (nothing else to download); the plain one is shell-only.
-- **Bundled third-party:** the WARP client (`usque`, unofficial) and Wintun driver live in `core\warp\`. WinDivert and the engine are not part of this repository — they ship in the release archives.
-- **No telemetry, plain-text source.** Administrator rights are required only for the WinDivert driver.
-- **Install:** unpack into a folder without Cyrillic in the path and run `ZapretStudio.bat`. Shell-only users drop their own zapret build into `core\`.
+- **Three downloads:** `Zapret Studio 2.7 Setup.exe` is the full installer (shell, zapret engine, 22 strategies, WARP tunnel). `ZapretStudio2.7 LITE.exe` installs the shell only and pulls the engine from an existing zapret folder. `zapret-original.zip` is the untouched Flowseal bundle, no shell.
+- **Bundled third-party:** the WARP client (`usque`, unofficial) and the Wintun driver live in `core\warp\`. The engine, strategies and WinDivert are not part of this repository — the installer places them in `core\`.
+- **No telemetry, plain-text source.** Administrator rights are required only for the WinDivert driver. The launcher is a thin Rust wrapper that elevates and opens the script.
+- **Install:** run the installer, pick a folder without Cyrillic in the path, launch from the desktop shortcut. Uninstall via `core\uninstall.exe`.
 - **License:** © 2026 dadramus, all rights reserved. Free personal use and redistribution of unmodified copies allowed.
 
 ---
