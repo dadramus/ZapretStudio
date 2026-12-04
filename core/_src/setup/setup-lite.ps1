@@ -442,7 +442,7 @@ $xaml = @'
                       Content="Обзор…" Margin="8,0,0,0"/>
             </Grid>
             <TextBlock FontSize="11" Foreground="#9AA0B4" TextWrapping="Wrap" Margin="0,8,0,0"
-                       Text="Где у вас лежит bin\winws.exe и стратегии. Подойдёт папка с zapret-discord-youtube или прошлая установка Studio."/>
+                       Text="Где у вас лежит движок и стратегии. Подойдёт папка с zapret-discord-youtube или прошлая установка Studio."/>
           </StackPanel>
         </Border>
 
@@ -592,7 +592,7 @@ $Win.Add_KeyDown({ if ($_.Key -eq 'Escape' -and $script:Phase -ne 'busy') { $Win
 
 $BtnBrowseSrc.Add_Click({
     $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-    $dlg.Description = 'Папка, где лежат bin\winws.exe и стратегии'
+    $dlg.Description = 'Папка, где лежат bin\winws2.exe (или winws.exe) и стратегии'
     $dlg.ShowNewFolderButton = $false
     try { if ($TxtSrc.Text) { $dlg.SelectedPath = $TxtSrc.Text } } catch { }
     if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
@@ -671,8 +671,9 @@ $BtnInstall.Add_Click({
         $Bar.Value = 92
 
         $core = Join-Path $target 'core'
-        if (-not (Test-Path -LiteralPath (Join-Path $core 'bin\winws.exe'))) {
-            throw 'в итоговой папке нет core\bin\winws.exe — проверьте, что выбрали папку с zapret'
+        $exeOk = (Test-Path -LiteralPath (Join-Path $core 'bin\winws2.exe')) -or (Test-Path -LiteralPath (Join-Path $core 'bin\winws.exe'))
+        if (-not $exeOk) {
+            throw 'в итоговой папке нет core\bin\winws2.exe — проверьте, что выбрали папку с zapret'
         }
         $sc = @(Get-ChildItem -LiteralPath (Join-Path $core 'strategies') -Filter 'general*.bat' -File -ErrorAction SilentlyContinue)
         if ($sc.Count -eq 0) {
