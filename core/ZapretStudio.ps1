@@ -1034,7 +1034,7 @@ function Complete-Splash {
     } catch { try { $Win.Opacity = 1 } catch { } }
     Raise-Main
     if ($Cfg.Onboarded -and $Cfg.LicenseAccepted) {
-        if ([int]$Cfg.WhatSeen -lt 18) { try { Show-WhatNew } catch { } }
+        if ([int]$Cfg.WhatSeen -lt 19) { try { Show-WhatNew } catch { } }
     }
 }
 
@@ -8418,6 +8418,8 @@ function Add-WhatItem([int]$glyph, [string]$title, [string]$body, [string]$tint)
 function Show-WhatNew {
     if ($script:OnbActive -or -not $script:WhatPanelEl) { return }
     if ($script:WhatListEl -and $script:WhatListEl.Children.Count -eq 0) {
+        Add-WhatItem 0xE7C3 'Ядро zapret 2.0' 'В новой сборке zapret движок называется winws2 и работает через Lua-скрипты. Оболочка понимает и его, и прежний winws: 24 стратегии, списки и папка lua на месте.' '#38BDF8'
+        Add-WhatItem 0xE714 'Youtube WS' 'Отдельный профиль для googlevideo: видео реже встаёт на загрузке. Тумблер в экспериментальных настройках, включён по умолчанию, как в zapret 2.0.' '#EF4444'
         Add-WhatItem 0xE945 'Подбор вместо ручного перебора' 'В оригинале zapret это два десятка .bat-файлов, которые надо открывать по одному. Здесь одна кнопка: программа проверит все и поставит лучшую первой.' '#F59E0B'
         Add-WhatItem 0xE7BA 'Слежение и автопочинка' 'Связь упала, сменилась сеть, компьютер проснулся — обход перезапустится сам и перейдёт на другую стратегию. В оригинале это делается руками.' '#22C55E'
         Add-WhatItem 0xE8AB 'Понятные названия' 'Классика, Резерв, Умный TLS, Лайт — вместо general (FAKE TLS AUTO ALT2). Номер ALT сохранён, чтобы советы из интернета оставались понятными.' '#7C5CFF'
@@ -8437,7 +8439,7 @@ function Show-WhatNew {
 }
 
 function Close-WhatNew {
-    try { if ($script:ChkWhatNeverEl -and $script:ChkWhatNeverEl.IsChecked) { $Cfg.WhatSeen = 18; Request-Save } } catch { }
+    try { if ($script:ChkWhatNeverEl -and $script:ChkWhatNeverEl.IsChecked) { $Cfg.WhatSeen = 19; Request-Save } } catch { }
     try { $script:WhatPanelEl.Visibility = 'Collapsed' } catch { }
     try { $Overlay.Visibility = 'Collapsed' } catch { }
 }
