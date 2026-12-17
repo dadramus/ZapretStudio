@@ -1,274 +1,117 @@
 <div align="center">
 
-<img src="docs/banner-v2.7.1.svg" alt="Zapret Studio — обход блокировок" width="100%">
+<img src="docs/banner-v2.8.png" alt="Zapret Studio 2.8" width="100%">
 
-# Zapret Studio
+# Zapret Studio 2.8
 
-**Графическая оболочка для zapret.**
-Одна кнопка вместо двадцати `.bat`-файлов, подбор стратегии, слежение за связью и резервный туннель — в одном окне.
+**Графическая оболочка для zapret — теперь на Rust.** Одна кнопка вместо двадцати `.bat`, подбор стратегии, слежение за связью, автовосстановление и резервный туннель WARP в одном окне.
 
-[![Release](https://img.shields.io/github/v/release/dadramus/ZapretStudio?style=for-the-badge&color=7C5CFF&label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7)](../../releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/dadramus/ZapretStudio/total?style=for-the-badge&color=2EA043&label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9)](../../releases)
-[![Stars](https://img.shields.io/github/stars/dadramus/ZapretStudio?style=for-the-badge&color=F5C542&label=%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B)](../../stargazers)
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
-![WPF](https://img.shields.io/badge/UI-WPF-7C5CFF?style=for-the-badge)
-![Telemetry](https://img.shields.io/badge/%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F-%D0%BD%D0%BE%D0%BB%D1%8C-success?style=for-the-badge)
+[![Release](https://img.shields.io/github/v/release/dadramus/ZapretStudio?style=for-the-badge&color=00A100&label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/dadramus/ZapretStudio/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/dadramus/ZapretStudio/total?style=for-the-badge&color=2EA043&label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D0%BB%D0%B8)](https://github.com/dadramus/ZapretStudio/releases)
+[![Stars](https://img.shields.io/github/stars/dadramus/ZapretStudio?style=for-the-badge&color=F5C542&label=%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B)](https://github.com/dadramus/ZapretStudio/stargazers)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/dadramus/ZapretStudio/releases/latest)
+[![Rust](https://img.shields.io/badge/Rust-Direct2D-CE422B?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Telemetry](https://img.shields.io/badge/%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F-%D0%BD%D0%BE%D0%BB%D1%8C-success?style=for-the-badge)](https://github.com/dadramus/ZapretStudio)
 
-[⬇️ **Скачать**](../../releases/latest) · [📸 Скриншоты](#-скриншоты) · [📖 Установка](#-установка-для-чайников) · [🔒 Безопасность](#-а-это-не-вирус) · [🙏 Чьё это](#-что-здесь-моё-а-что-нет) · [❓ Вопросы](#-частые-вопросы)
+[⬇️ **Скачать 2.8**](https://github.com/dadramus/ZapretStudio/releases/latest) · [🌐 Сайт](https://zapret-studio.web.app) · [🐛 Ошибки](https://github.com/dadramus/ZapretStudio/issues)
 
 </div>
 
 ---
 
-## 🤔 Что это
+## 🚀 Что нового в 2.8
 
-**Zapret Studio** — удобная оболочка для набора стратегий [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) на движке [zapret](https://github.com/bol-van/zapret).
+- **Оболочка переписана на Rust + Direct2D.** Окно открывается почти мгновенно, интерфейс отзывчивее, программа легче. PowerShell в рантайме больше не нужен.
+- **Подбор стал честным.** Сервис считается рабочим, если ответил хотя бы один его адрес — больше нет ложных «YouTube 1/3» при живом видео. Таймаут подстраивается под самый быстрый ответ.
+- **Слежение и автопочинка работают.** Раз в 1–5 минут проверяются выбранные сервисы; при сбое обход перезапускается, затем включается другая стратегия.
+- **Пинг по ICMP.** Как в 2.7.1: сначала ICMP, иначе TCP. Меряются только выбранные сервисы, главный — первым.
+- **WARP доведён до рабочего состояния.** Маршрут в туннель ставится через шлюз адаптера (`172.16.0.1`), подключение подтверждается запросом Cloudflare (`warp=on`). При отключении настройки ПК возвращаются, остановленные VPN-службы запускаются.
+- **«Настроить ПК под WARP»** — с подтверждением и откатом: DNS Cloudflare, правила брандмауэра, отключение «умного» разрешения имён.
+- **Обновление с 2.7.1** — установщик убирает старый `ZapretStudio.ps1`, временные стратегии и задачи планировщика, настройки сохраняются.
+- **Портативный профиль** — установка в новую папку даёт чистый первый запуск; удалил папку — ушли и настройки.
+- **Тихая установка:** `Setup.exe /S /D=C:\Zapret Studio`.
 
-Сам обход блокировок делает оригинальный zapret. Zapret Studio превращает его в нормальную программу: красивое окно, карточки стратегий, автоматический подбор, слежение за связью и резервный туннель.
+## 🖼️ Как это выглядит
 
-> 🧩 Проще говоря: **zapret — это двигатель, Zapret Studio — приборная панель.**
+<div align="center">
 
-## 🎯 Зачем это нужно
+<img src="docs/screenshots/main-2.8.png" alt="Главное окно Zapret Studio 2.8" width="880">
 
-| 😩 С оригиналом | 😎 С Zapret Studio |
-|---|---|
-| Перебираешь `general`, `general (ALT)`, `ALT2`… по очереди | Кнопка **«Подбор»** сама проверяет стратегии и ставит лучшую первой |
-| Непонятно, работает обход или нет | Значок в трее: зелёный — порядок, красный — сбой, и причина словами |
-| Обход упал — сидишь без YouTube | **Автовосстановление**: перезапуск и переход на следующую рабочую стратегию |
-| Чёрное окно консоли на панели задач | Окно не появляется вообще — ни при запуске, ни при смене стратегии |
-| Страшные имена файлов | Понятные названия, описания и подсказки при наведении |
+*Главное окно: карточки стратегий с процентами и пингом, статус обхода, живой журнал.*
 
-## ✨ Что умеет
+</div>
 
-**Запуск и стратегии**
-- 🚀 Запуск и остановка обхода одной кнопкой, перезапуск рядом.
-- 🗂️ Карточки стратегий с понятными именами: Классика, Резерв, Умный TLS, Лайт, МГТС. Номер `ALT` сохранён, чтобы советы из интернета оставались понятными.
-- ⭐ Избранное: звёздочка поднимает стратегию наверх и в начало подбора.
-- 🖱️ Правый клик по карточке: переименовать (только у вас), избранное, открыть `.bat`.
+## 📦 Установка
 
-**Подбор**
-- 🎯 Три режима: **только нужная** (быстро, по выбранным сервисам), **полная проверка** (все стратегии на все сервисы), **срочная** (первая подходящая сразу остаётся работать).
-- ✅ Отметь сервисы — YouTube, Discord, Telegram, Twitch, X, Instagram, Cloudflare — или впиши свой адрес.
-- 🏆 В конце окно с лучшими вариантами: выбрал и запустил.
+| Вариант | Файл | Размер | Что внутри |
+|---|---|---|---|
+| **Полный** | `Zapret Studio 2.8 Setup.exe` | 20,6 МБ | Оболочка, движок `winws2`, 24 стратегии, WARP |
+| **LITE** | `Zapret Studio 2.8 LITE.exe` | 16,0 МБ | Только оболочка и WARP; движок — из вашей сборки zapret |
 
-**Связь**
-- 📡 Слежение: раз в 1–5 минут проверяет ваши сервисы, при сбое — уведомление и причина.
-- 🩹 Автовосстановление: перезапуск стратегии, затем переход на следующую рабочую.
-- 🔁 «Не давать обходу обрываться»: перезапуск после сна, смены сети, закрытия `winws`.
-- 📶 Живой пинг в строке статуса и ручная проверка в один клик.
+1. Скачайте установщик со [страницы релизов](https://github.com/dadramus/ZapretStudio/releases/latest).
+2. Поставьте в папку **без кириллицы**, например `C:\Zapret Studio`.
+3. Запустите с ярлыка и разрешите права администратора — они нужны драйверу WinDivert.
+4. Нажмите **«Подбор»** — программа проверит стратегии и поставит лучшую первой.
 
-**Резервный туннель**
-- 🛡️ **WARP уже внутри.** Клиент Cloudflare ставить не нужно: в папке лежит свой туннель (MASQUE), регистрация проходит сама при первом включении.
-- 🚀 **Одна кнопка**: включить, отменить во время подключения, отключить. Живой статус и понятная причина, если что-то не так.
-- 🧹 **Не мешает**: туннель поднимается как адаптер `ZapretWARP`, при выходе из программы снимается вместе с обходом — в трее остаётся только значок Zapret Studio.
+> В папке установки всегда ровно два элемента: `Zapret Studio 2.8.exe` и `core`. Ничего лишнего.
 
-**Удобство**
-- ⚙️ Все настройки в одном окне с поиском. Если настройка недоступна — под ней написано простым языком, что именно её выключает и куда нажать.
-- 📺 **Youtube WS** — отдельный профиль zapret 2.0 для googlevideo: видео реже встаёт на загрузке. Тумблер в экспериментальных настройках, включён по умолчанию.
-- 🎨 Оформление: акцентный цвет, фоны, заставка, шрифт и масштаб, режим производительности.
-- 🖥️ Трей, автозапуск с Windows, ярлык на рабочем столе.
-- 📚 Встроенная инструкция и раздел «О создателях».
+## 🛡️ WARP
 
-## 📸 Скриншоты
+- Встроенный клиент MASQUE (usque) — ставить ничего не нужно.
+- Подключение подтверждается реальным запросом к Cloudflare, а не наличием процесса.
+- Если провайдер режет UDP, программа сама пробует порт 500 и другой SNI.
+- **«Настроить ПК под WARP»** — остановит мешающие VPN-службы, поставит DNS Cloudflare, откроет usque в брандмауэре. Всё обратимо кнопкой «Откатить настройку».
+- Туннель IPv4-only: IPv6 и локальный DNS могут идти напрямую.
 
-<p align="center">
-  <img src="docs/screenshots/main.png" alt="Главное окно Zapret Studio: карточки стратегий, состояние обхода и журнал" width="100%">
-</p>
+## 🤔 Это не вирус?
 
-<p align="center"><sub>Главное окно: слева стратегии, справа состояние обхода и журнал. Тема и шрифт — из настроек.</sub></p>
-
-| | |
-|:--:|:--:|
-| <img src="docs/screenshots/pick.png" alt="Окно подбора стратегий под выбранные сервисы" width="100%"> | <img src="docs/screenshots/appearance.png" alt="Настройки оформления: акцентный цвет, фон, прозрачность" width="100%"> |
-| <b>Подбор под свои задачи.</b><br>Отмечаете сервисы — программа проверяет стратегии именно под них | <b>Оформление.</b><br>Акцент, фон, прозрачность и скругление — всё в одном месте |
-| <img src="docs/screenshots/font.png" alt="Выбор шрифта интерфейса" width="100%"> | <img src="docs/screenshots/help.png" alt="Встроенная инструкция" width="100%"> |
-| <b>Шрифт.</b><br>Восемь гарнитур с живым превью — видно, как будет выглядеть интерфейс | <b>Инструкция.</b><br>Быстрый старт и разбор стратегий прямо в программе |
-
-## 📖 Установка для чайников
-
-> **Нужно:** Windows 10 или 11 и права администратора. Больше ничего.
-
-<p align="center">
-  <img src="docs/install.svg" alt="Установка в три шага: скачать установщик, установить в C:\Zapret Studio, запустить Zapret Studio 2.7.1.exe" width="100%">
-</p>
-
-| Шаг | Что сделать |
-|:--:|:--|
-| **1** | **Скачайте установщик** со страницы [Releases](../../releases/latest). `Zapret Studio 2.7.1 Setup.exe` — полный: оболочка, движок zapret 2.0, 24 стратегии и туннель. `ZapretStudio2.7.1 LITE.exe` — только оболочка, если своя сборка zapret уже стоит |
-| **2** | **Запустите установщик** и выберите папку без русских букв в пути, например `C:\Zapret Studio`. LITE дополнительно спросит, где лежат ваши стратегии, и возьмёт движок оттуда |
-| **3** | **Запустите программу** с ярлыка на рабочем столе и нажмите «Да» в запросе администратора — он нужен драйверу WinDivert, без него обход не работает |
-
-Что где лежит после установки:
-
-<p align="center">
-  <img src="docs/folder.svg" alt="Что запускать, а что не трогать: Zapret Studio 2.7.1.exe в корне, всё остальное внутри папки core" width="100%">
-</p>
-
-> **Первый запуск.** Нажмите «Подбор» — программа проверит стратегии и предложит лучшую. Выберите её и нажмите «Запустить». Дальше окно можно свернуть в трей и забыть.
-
-<details>
-<summary><b>Уже есть своя сборка zapret</b> — вариант LITE</summary>
-
-<br>
-
-Скачайте `ZapretStudio2.7.1 LITE.exe`. Установщик спросит две вещи: папку, куда ставить, и папку, где лежит ваша сборка zapret. Из второй он возьмёт `bin\`, `lists\`, стратегии `general*.bat` и папку `lua` (она нужна стратегиям zapret 2.0), а движок не тронет — второй раз ничего качаться не будет.
-
-Подойдёт и папка от Flowseal, и папка от Zapret Studio: пути внутри `.bat` установщик учитывает сам и раскладывает файлы так, чтобы они работали.
-
-Ничего удалять не надо: если в папке уже есть `core\`, установщик положит оболочку рядом с вашими стратегиями.
-
-</details>
-
-<details>
-<summary><b>Только движок, без оболочки</b> — вариант «архив»</summary>
-
-<br>
-
-`zapret-original.zip` — оригинальный набор [Flowseal](https://github.com/Flowseal/zapret-discord-youtube) версии 2.0.0: `bin\`, `lists\`, `lua\`, `utils\`, 24 стратегии `general*.bat`, `service.bat` и текст лицензии MIT. Ничего не переименовано и не изменено, запуск — как у автора.
-
-Нужен, если оболочка не нужна, а нужен чистый zapret.
-
-</details>
-
-<details>
-<summary><b>Программа не нашла zapret</b> — она спросит сама</summary>
-
-<br>
-
-Так бывает, если в LITE указали папку без движка или антивирус удалил `winws2.exe`. При запуске появится окно «Нужен движок zapret» с двумя кнопками:
-
-- **«Найти zapret»** — откроется проводник, выберите папку со скачанным zapret, программа сама перенесёт файлы;
-- **«скачать оригинальный zapret»** — откроет страницу загрузки.
-
-Можно сначала скачать, а потом просто показать папку. Или запустить полный установщик — он положит движок сам.
-
-</details>
-
-## 🔒 А это не вирус?
-
-Справедливый вопрос: программа просит права администратора и запускает PowerShell без окна.
-
-- ✅ **Код открыт.** `ZapretStudio.ps1` — обычный текстовый файл, откройте в Блокноте и прочитайте. Запускатор — тонкая обёртка на Rust: он только просит права и открывает этот скрипт, больше ничего не делает.
-- ✅ **Нет телеметрии.** Программа ничего не отправляет автору. Сеть используется только для проверки доступности сайтов, которые **вы** выбрали.
-- ✅ **Права администратора** нужны драйверу WinDivert, его использует сам zapret.
-- ✅ **Автозапуск** создаётся только если вы сами включили переключатель.
-- ✅ **Удаление штатное.** `core\uninstall.exe` снимает задачи, ярлык, автозапуск и запись в списке программ. Программа видна в «Программах и компонентах».
-- 🔎 **Проверьте сами:** сверьте SHA-256 файла со значением в описании релиза и загрузите его на [VirusTotal](https://www.virustotal.com/).
-
-> ⚠️ **Ложные срабатывания.** Скрытый запуск PowerShell и драйвер перехвата пакетов выглядят для антивирусов подозрительно. Если ругается — сверьте хеш, прочитайте код и решайте сами.
+- **Код оболочки — нативный Rust**, без скрытых скриптов и телеметрии.
+- **Права администратора** нужны драйверу WinDivert: его использует сам zapret.
+- **Сеть** используется только для проверки доступности сайтов, которые **вы** выбрали.
+- **Подпись:** у проекта самоподписанный сертификат, поэтому SmartScreen покажет «Неизвестный издатель». Сверяйте SHA-256 из `SHA256SUMS.txt`.
 
 ## 🙏 Что здесь моё, а что нет
 
-> **Zapret мне не принадлежит.** Я не автор движка, стратегий и драйвера и не претендую на них.
+| Компонент | Автор | Лицензия |
+|---|---|---|
+| Оболочка, интерфейс, подбор, слежение, WARP-панель | **dadramus** | проприетарная |
+| [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) | Flowseal | MIT |
+| [zapret](https://github.com/bol-van/zapret) (`winws2`) | bol-van | MIT |
+| [WinDivert](https://github.com/basil00/WinDivert) | basil00 | LGPL-3.0 / GPL-2.0 |
+| [usque](https://github.com/Diniboy1123/usque) | Diniboy1123 | MIT |
+| [Wintun](https://www.wintun.net/) | WireGuard | Prebuilt Binaries |
+| [Cloudflare WARP](https://1.1.1.1) | Cloudflare, Inc. | свои условия |
 
-| Компонент | Автор | Что это | Лицензия |
-|---|---|---|---|
-| [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) | Flowseal и участники | Набор стратегий и `.bat`-файлов — **нужен для работы** | MIT |
-| [zapret](https://github.com/bol-van/zapret) (`winws`) | bol-van | Движок обхода DPI | MIT |
-| [WinDivert](https://github.com/basil00/WinDivert) | basil00 | Драйвер перехвата пакетов | LGPL v3 / GPL v2 |
-| [Cygwin](https://cygwin.com) (`cygwin1.dll`) | Cygwin | Слой совместимости для `winws` | LGPL v3 |
-| [usque](https://github.com/Diniboy1123/usque) | Diniboy1123 | Клиент MASQUE — **идёт в поставке**, `core\warp\` | MIT |
-| [Wintun](https://www.wintun.net/) | WireGuard project | Драйвер виртуального адаптера — **идёт в поставке** | GPL v2 |
-| [Cloudflare WARP](https://1.1.1.1) | Cloudflare, Inc. | Сервис, через который идёт туннель | Собственные условия |
-
-**В репозитории** этих компонентов нет. В **поставке** лежат `core\warp\usque.exe` и `wintun.dll` — без них встроенный туннель не поднять, а движок zapret с драйвером WinDivert ставится установщиком в `core\bin\`. Программа их не изменяет: она запускает ваши `general*.bat` и проверяет результат.
-
-**Cloudflare.** Cloudflare, Cloudflare WARP и 1.1.1.1 — товарные знаки и продукты Cloudflare, Inc. Встроенный клиент usque — неофициальный, кода Cloudflare в программе нет. Автор Zapret Studio не связан с Cloudflare, не действует от её имени и не получает от неё одобрения.
-
-**Товарные знаки.** YouTube, Discord, Telegram, Twitch, X, Instagram принадлежат их владельцам и упоминаются только для указания совместимости.
-
-**Моё здесь:** оболочка — интерфейс, подбор, слежение, автовосстановление, работа с WARP, заставка, инструкция и значок.
+**Zapret мне не принадлежит.** Я не автор движка, стратегий и драйвера. Оболочка их запускает и проверяет результат.
 
 ## ❓ Частые вопросы
 
-<details>
-<summary><b>Это взлом интернета? Меня посадят?</b> 🕵️</summary>
+**Windows пишет «Неизвестный издатель»** — у проекта нет платной подписи. Сверьте SHA-256 и проверьте файл на VirusTotal.
 
-Нет. Программа не меняет сайты и не обходит ничего, кроме фильтрации у провайдера, — то же самое делает оригинальный zapret. За соблюдение законов своей страны отвечаете вы сами.
-</details>
+**«winws не запустился»** — права администратора, антивирус, содержимое `core\bin`, отсутствие второго VPN/WinDivert.
 
-<details>
-<summary><b>Windows пишет «Неизвестный издатель»</b> 🚨</summary>
+**WARP не подключается** — нажмите «Настроить ПК под WARP», проверьте журналы. Чаще всего мешает другой VPN или антивирус.
 
-У проекта нет платной цифровой подписи. Сверьте SHA-256 со значением в описании релиза, проверьте на VirusTotal, прочитайте код — он открыт. Подробнее — на странице [безопасности](core/legal/SECURITY.md).
-</details>
-
-<details>
-<summary><b>Ничего не запускается / «winws не запустился»</b> 🔧</summary>
-
-Проверьте: 1) запуск от имени администратора; 2) в `core\strategies` лежат `general*.bat`, а в `core\bin` — движок; 3) антивирус не блокирует папку; 4) не включён другой VPN или обход, конфликтующий с WinDivert. Подробности — на вкладке «Инструкция».
-</details>
-
-<details>
-<summary><b>Какую стратегию выбрать?</b> 🎲</summary>
-
-Нажмите «Подбор». Если лень ждать — режим «Срочная проверка». Звёздочкой отметьте любимую, и она будет проверяться первой.
-</details>
-
-<details>
-<summary><b>WARP не подключается</b> 🛡️</summary>
-
-Клиент Cloudflare ставить **не нужно** — туннель уже в папке. При первом включении программа сама регистрирует устройство и поднимает адаптер `ZapretWARP`.
-
-Если подключение не удалось — под статусом будет причина, а созданные маршруты снимутся сами. Чаще всего это права администратора (без них нельзя создать адаптер) или антивирус, который не пускает `core\warp\usque.exe`.
-Если написано **«WARP не установлен»** — значит из папки пропала `core\warp\` (её мог съесть антивирус). Запустите установщик заново.
-</details>
-
-<details>
-<summary><b>Можно ли без Studio, просто zapret?</b> 🤷</summary>
-
-Конечно. Zapret Studio — это удобство, а не обязательное условие. Оригинал живёт [здесь](https://github.com/Flowseal/zapret-discord-youtube).
-</details>
-
-<details>
-<summary><b>Как удалить?</b> 🧹</summary>
-
-Запустите `core\uninstall.exe` — он снимет задачи, ярлык, автозапуск и запись в «Программах и компонентах», а потом спросит, удалять ли настройки из `%APPDATA%\ZapretStudio`. Если хотите сохранить их для будущей установки — отвечайте «Нет».
-
-Вручную: выключите автозапуск в настройках, нажмите «Выход» и удалите папку программы. Настройки лежат отдельно и сами не удалятся.
-</details>
-
-## 🐛 Нашли ошибку или есть идея?
-
-Открывайте [Issue](../../issues): что произошло, версия Windows и что показывает журнал в окне программы. Личные данные не прикладывайте.
+**Как удалить** — `core\uninstall.exe` или «Параметры → Приложения». Настройки спросит отдельно.
 
 ## 🐾 Помощь автору
 
-Программа бесплатная, денег за неё я не прошу. Если хочется сказать «спасибо» — лучше помогите тем, кто сам попросить не может: переведите любую сумму в [фонд помощи животным](https://priyutino-fond.ru/). А если денег нет — поставьте ⭐ репозиторию и расскажите о программе другу. Этого тоже достаточно. 🐶🐱
-
-<p align="center">
-  <a href="https://priyutino-fond.ru/">
-    <img src="docs/help-animals.png" alt="Помощь животным — priyutino-fond.ru" width="100%">
-  </a>
-</p>
-
-> Они не могут попросить сами. А мы можем. 🐾
+Программа бесплатная. Если хочется сказать «спасибо» — помогите тем, кто не может попросить: [фонд помощи животным](https://priyutino-fond.ru/). Или поставьте ⭐ репозиторию.
 
 ## 📜 Лицензия
 
-Это **не open-source**: © 2026 **dadramus**, все права защищены.
-
-Разрешено бесплатное личное использование и передача неизменённой копии с сохранением авторства. Продажа, удаление авторства и распространение изменённых версий под именем Zapret Studio — только с письменного согласия автора. Полные условия — в [LICENSE.txt](LICENSE.txt).
-
-Программа предоставляется «как есть», без гарантий.
-
-## 🇬🇧 English
-
-**Zapret Studio** is a Windows launcher (PowerShell + WPF) for [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube): one-click launch, automatic strategy finder, connection monitoring, auto-recovery, Cloudflare WARP, tray icon and themes.
-
-- **Three downloads:** `Zapret Studio 2.7.1 Setup.exe` is the full installer (shell, zapret 2.0 engine, 24 strategies, WARP tunnel). `ZapretStudio2.7.1 LITE.exe` installs the shell only and pulls the engine from an existing zapret folder. `zapret-original.zip` is the untouched Flowseal 2.0.0 bundle, no shell.
-- **Bundled third-party:** the WARP client (`usque`, unofficial) and the Wintun driver live in `core\warp\`. The engine, strategies, Lua scripts and WinDivert are not part of this repository — the installer places them in `core\`.
-- **No telemetry, plain-text source.** Administrator rights are required only for the WinDivert driver. The launcher is a thin Rust wrapper that elevates and opens the script.
-- **Install:** run the installer, pick a folder without Cyrillic in the path, launch from the desktop shortcut. Uninstall via `core\uninstall.exe`.
-- **License:** © 2026 dadramus, all rights reserved. Free personal use and redistribution of unmodified copies allowed.
+© 2026 **dadramus**, все права защищены. Бесплатное личное использование и передача неизменённой копии разрешены. Продажа, удаление авторства и распространение изменённых версий под именем Zapret Studio — только с письменного согласия автора. Полные условия — в [`core/legal/LICENSE.txt`](core/legal/LICENSE.txt).
 
 ---
 
 <div align="center">
 
-Сделано с ❤️ **dadramus** · помощь в создании — **KolRau**
+## 🇬🇧 English
 
-*Если программа помогла — поставьте ⭐ репозиторию.*
+**Zapret Studio** is a Windows GUI for [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube), rewritten in **Rust + Direct2D**. One-click launch, automatic strategy finder, connection monitoring, auto-recovery and built-in Cloudflare WARP (MASQUE). No telemetry.
+
+Download the full or LITE installer from [Releases](https://github.com/dadramus/ZapretStudio/releases/latest). Windows 10/11, administrator rights required for the WinDivert driver.
+
+© 2026 dadramus · help in creation — KolRau
 
 </div>
