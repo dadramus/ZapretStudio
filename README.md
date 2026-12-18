@@ -1,3 +1,5 @@
+**Стек:** Rust + Direct2D. PowerShell в рантайме 2.8 не используется.
+
 <div align="center">
 
 <img src="docs/banner-v2.8.png" alt="Zapret Studio 2.8" width="100%">
