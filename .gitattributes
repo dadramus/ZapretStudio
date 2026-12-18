@@ -1,0 +1,5 @@
+*.ps1 linguist-detectable=false
+*.psm1 linguist-detectable=false
+*.bat linguist-detectable=false
+*.cmd linguist-detectable=false
+*.rc linguist-detectable=false
