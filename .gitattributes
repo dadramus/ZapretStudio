@@ -1,2 +1,2 @@
-* linguist-detectable=false
-*.rs linguist-detectable=true
+* linguist-vendored
+*.rs -linguist-vendored
